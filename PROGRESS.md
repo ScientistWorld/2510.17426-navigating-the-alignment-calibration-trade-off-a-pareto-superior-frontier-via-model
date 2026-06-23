@@ -10,6 +10,7 @@
 - Continuation audit on 2026-06-23 found no existing prediction artifacts or `scores.json`; execution still needs to be verified by a compute job.
 - Job `ffdb0dd8-9e9` completed the actual paper method end-to-end for lambdas `0`, `0.7`, and `1`, establishing `method_runs`.
 - Job `48597d77-e57` reproduced the core claim on a 3000-example MMLU-Pro subset: the lambda `0.7` merged model preserved/improved accuracy while reducing ECE relative to the instruction-tuned endpoint.
+- Job `4ca93686-0d5` reproduced the same core claim on the full 12,032-example MMLU-Pro test split.
 
 ## Results
 
@@ -25,6 +26,14 @@ Core-claim reproduced scores on 3000 MMLU-Pro examples:
 - Qwen2.5-1.5B instruction-tuned: accuracy 29.40, ECE 0.327.
 - Linear interpolation lambda 0.7: accuracy 29.63, ECE 0.237.
 
+Final reproduced scores on the full 12,032-example MMLU-Pro test split:
+
+- Qwen2.5-1.5B pretrained: accuracy 27.36, ECE 0.088.
+- Qwen2.5-1.5B instruction-tuned: accuracy 29.34, ECE 0.329.
+- Linear interpolation lambda 0.7: accuracy 29.42, ECE 0.240.
+
+The merged model matches the paper's qualitative core result: it preserves the instruction-tuned model's accuracy while recovering a substantial amount of calibration quality.
+
 Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 - Qwen2.5-1.5B pretrained: accuracy 28.7, ECE 0.06.
@@ -33,8 +42,8 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 ## Remaining
 
-- Run the full MMLU-Pro split to reduce the remaining subset-size deviation.
-- Add SLERP or additional lambda settings if GPU budget remains after the full-split check.
+- Add SLERP or additional lambda settings to pursue higher milestones.
+- Extend the gym to additional paper model families if more GPU budget is allocated.
 
 ## Issues
 
@@ -45,4 +54,4 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 ## Deviations from Paper
 
 - Initial smoke test used a 20-example MMLU-Pro subset for execution validation only. This supports `method_runs`, not `core_claim`; a larger subset or full split is needed for the claim.
-- The current `core_claim` result uses a deterministic 3000-example subset of MMLU-Pro rather than the full 12,032-example test split. A full-split run has been configured as the next job.
+- The final `core_claim` result uses the full 12,032-example MMLU-Pro test split and the paper-visible linear interpolation row at lambda `0.7`. The exact SLERP rows for this model were not included in this reproduction.
