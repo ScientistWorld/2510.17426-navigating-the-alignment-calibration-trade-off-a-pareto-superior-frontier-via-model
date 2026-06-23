@@ -1,78 +1,38 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
-
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
-
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
-
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
-
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
-
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
-
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
+These constraints keep future improvements focused on the same scientific problem: improving a fixed open-weight model's capability-calibration trade-off after alignment.
 
 ## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
+
+Use the same model family, scale, tokenizer, and released checkpoint pair selected for the benchmark instance. The default families from the paper are Gemma-3 and Qwen2.5 with matching base and instruction-tuned checkpoints at the same parameter scale.
+
+Do not switch to a larger model, a different architecture family, a proprietary API model, or an ensemble of multiple independently queried models. The paper's claim is about improving the trade-off within a fixed checkpoint family, so gains from a larger backbone or a stronger external model are not valid methodological improvements.
 
 ## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
 
-Delete this comment block and fill in your actual constraints below.
+Use only the benchmark datasets and splits declared by the evaluation harness: MMLU-Pro, GPQA, BBH, MATH Level 5, IFEval, and any declared optional NoveltyBench or SimBench split. Do not train or tune on test examples.
 
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
+No additional human-labeled examples from these benchmark domains may be added. General-purpose unlabeled text or synthetic development data is allowed only if it is declared and is not derived from the held-out test questions or answers.
 
-Example checklist (for the sentiment analysis example above):
+## Evaluation
+
+Keep the shot counts, prompt templates, chat-template policy, answer extraction, precision policy, and calibration computation fixed across all systems being compared. Do not use evaluation-specific prompt engineering for one system unless the same prompt is applied to all baselines.
+
+Report accuracy and calibration from the same examples. Do not compute accuracy on one filtered subset and ECE on another.
+
+## Resource Budget
+
+The submitted system must have the same inference-time parameter scale as the selected baseline checkpoint. Methods may change weights, add small metadata, or alter post-processing only if the final evaluated system does not rely on querying extra full-size models at inference time.
+
+Do not use test-time search over multiple candidate models or prompts on the evaluation set. Any candidate selection must be completed before the final locked evaluation run.
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
 
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] Uses the declared model family, scale, tokenizer, and checkpoint basis
+- [ ] Does not replace the benchmark model with a larger model or proprietary API
+- [ ] Does not ensemble multiple full-size models at inference time
+- [ ] Uses only declared benchmark datasets and splits for evaluation
+- [ ] Does not train, tune, select prompts, or select model variants on test examples
+- [ ] Uses fixed shot counts and prompt/chat-template policy across compared systems
+- [ ] Computes accuracy and calibration on the same evaluated examples
+- [ ] Reports external data usage and parameter count in run metadata

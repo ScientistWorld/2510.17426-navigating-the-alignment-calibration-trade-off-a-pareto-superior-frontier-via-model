@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "qwen25_15b_mmlu_pro_linear": {
+      "description": "Qwen2.5-1.5B on MMLU-Pro: pretrained parent, instruction-tuned parent, and the paper-reported linear interpolation point at lambda=0.7.",
+      "weight": 1.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "ece": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
+      },
+      "results": {
+        "qwen25_15b_pt": {
+          "type": "baseline",
+          "accuracy": 28.7,
+          "ece": 0.06
+        },
+        "qwen25_15b_it": {
+          "type": "baseline",
+          "accuracy": 28.1,
+          "ece": 0.33
+        },
+        "qwen25_15b_linear_lambda_0p7": {
+          "type": "proposed",
+          "accuracy": 29.3,
+          "ece": 0.134
+        }
+      }
+    }
+  }
+}

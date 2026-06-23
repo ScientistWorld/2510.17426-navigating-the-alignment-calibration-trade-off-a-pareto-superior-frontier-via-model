@@ -1,30 +1,43 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Estimated total download size: ~6 GB
+# Estimated disk usage after extraction: ~6 GB
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/models/Qwen2.5-1.5B
+mkdir -p data/downloads/models/Qwen2.5-1.5B-Instruct
+mkdir -p data/downloads/mmlu_pro
+
+download_file() {
+  local url="$1"
+  local out="$2"
+  if [ ! -s "$out" ]; then
+    mkdir -p "$(dirname "$out")"
+    curl -L --fail --retry 5 --retry-delay 5 "$url" -o "$out"
+  fi
+}
+
+download_qwen_model() {
+  local repo="$1"
+  local out_dir="$2"
+  for file in config.json generation_config.json tokenizer_config.json tokenizer.json vocab.json merges.txt LICENSE README.md .gitattributes model.safetensors; do
+    download_file "https://huggingface.co/${repo}/resolve/main/${file}" "${out_dir}/${file}"
+  done
+}
+
+download_qwen_model "Qwen/Qwen2.5-1.5B" "data/downloads/models/Qwen2.5-1.5B"
+download_qwen_model "Qwen/Qwen2.5-1.5B-Instruct" "data/downloads/models/Qwen2.5-1.5B-Instruct"
+
+download_file \
+  "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/main/data/test-00000-of-00001.parquet" \
+  "data/downloads/mmlu_pro/test.parquet"
+
+python data/mmlu_pro_subset.py \
+  --input data/downloads/mmlu_pro/test.parquet \
+  --output data/mmlu_pro_eval.jsonl \
+  --limit "${MMLU_PRO_LIMIT:-120}" \
+  --seed 2026

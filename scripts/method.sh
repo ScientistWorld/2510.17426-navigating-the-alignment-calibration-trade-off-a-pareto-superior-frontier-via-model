@@ -1,14 +1,17 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Run the paper's proposed method: PT/IT model interpolation, then prediction.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/merge_predict.py \
+  --base-model "${BASE_MODEL_DIR:-data/downloads/models/Qwen2.5-1.5B}" \
+  --instruct-model "${INSTRUCT_MODEL_DIR:-data/downloads/models/Qwen2.5-1.5B-Instruct}" \
+  --dataset "${EVAL_DATASET:-data/mmlu_pro_eval.jsonl}" \
+  --output-dir "${OUTPUT_DIR:-checkpoints/qwen25_15b_mmlu_pro}" \
+  --merge-method "${MERGE_METHOD:-linear}" \
+  --lambdas "${LAMBDAS:-0,0.7,1}" \
+  --limit "${EVAL_LIMIT:-80}"
+
+bash scripts/evaluate.sh "${OUTPUT_DIR:-checkpoints/qwen25_15b_mmlu_pro}/manifest.json"

@@ -2,36 +2,32 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is captured in `briefing/`.
+- The first reusable experiment is defined as `qwen25_15b_mmlu_pro_linear`.
+- `method/merge_predict.py` implements the paper's post-hoc model interpolation procedure between homologous pretrained and instruction-tuned Qwen2.5-1.5B checkpoints, then writes multiple-choice prediction artifacts.
+- `eval/score_predictions.py` is method-independent: it reads prediction artifacts and computes accuracy and expected calibration error.
+- Shell entry points exist for download, method execution, baseline endpoints, evaluation, and end-to-end reproduction.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores yet. The first submitted job is a small GPU smoke test on MMLU-Pro with lambda values `0`, `0.7`, and `1`.
+
+Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
+
+- Qwen2.5-1.5B pretrained: accuracy 28.7, ECE 0.06.
+- Qwen2.5-1.5B instruction-tuned: accuracy 28.1, ECE 0.33.
+- Linear interpolation lambda 0.7: accuracy 29.3, ECE 0.134.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke job and verify the method executes end-to-end.
+- If the smoke job succeeds, scale the evaluation subset upward before claiming `core_claim`.
+- Add SLERP or additional lambda settings if GPU budget remains after the core claim is supported.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The exact SLERP rows for Qwen2.5-1.5B are poorly recovered in the markdown conversion, so the first target uses the paper's visible linear interpolation row at lambda 0.7.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Initial smoke test uses a small MMLU-Pro subset for execution validation only. This does not support `core_claim`; a larger subset or full split is needed for the claim.
