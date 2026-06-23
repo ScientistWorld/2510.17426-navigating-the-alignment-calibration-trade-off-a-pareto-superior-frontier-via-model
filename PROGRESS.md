@@ -7,6 +7,7 @@
 - `method/merge_predict.py` implements the paper's post-hoc model interpolation procedure between homologous pretrained and instruction-tuned Qwen2.5-1.5B checkpoints, then writes multiple-choice prediction artifacts.
 - `eval/score_predictions.py` is method-independent: it reads prediction artifacts and computes accuracy and expected calibration error.
 - Shell entry points exist for download, method execution, baseline endpoints, evaluation, and end-to-end reproduction.
+- Continuation audit on 2026-06-23 found no existing prediction artifacts or `scores.json`; execution still needs to be verified by a compute job.
 
 ## Results
 
@@ -27,6 +28,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 ## Issues
 
 - The exact SLERP rows for Qwen2.5-1.5B are poorly recovered in the markdown conversion, so the first target uses the paper's visible linear interpolation row at lambda 0.7.
+- No reproduced scores exist yet, so the current milestone remains `none` until the submitted smoke job completes successfully.
 
 ## Deviations from Paper
 
