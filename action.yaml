@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry GPU smoke test after fixing tied lm_head/model.embed_tokens checkpoint handling in the merge path. Runs Qwen2.5-1.5B PT/IT linear interpolation on 20 MMLU-Pro examples for lambdas 0, 0.7, and 1; success should establish method_runs."
+test: false
+milestone: method_runs
+notes: "Run the larger core-claim attempt: Qwen2.5-1.5B PT/IT linear interpolation for lambdas 0, 0.7, and 1 on a deterministic 3000-example MMLU-Pro subset. This should test whether lambda 0.7 preserves accuracy while improving ECE over the instruction-tuned endpoint."
