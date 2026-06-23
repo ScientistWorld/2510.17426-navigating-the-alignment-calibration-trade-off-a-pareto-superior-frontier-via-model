@@ -174,7 +174,7 @@ Do not tune on the test examples. Any search over candidate systems must use hel
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.

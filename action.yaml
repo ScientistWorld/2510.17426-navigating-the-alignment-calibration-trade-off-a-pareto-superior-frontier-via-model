@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: core_claim
-notes: "Full 12,032-example MMLU-Pro run completed for Qwen2.5-1.5B PT/IT linear interpolation. The lambda 0.7 merged model preserves accuracy relative to the instruction-tuned endpoint while improving ECE, so the packaged environment reaches core_claim."
+milestone: method_runs
+notes: ""
