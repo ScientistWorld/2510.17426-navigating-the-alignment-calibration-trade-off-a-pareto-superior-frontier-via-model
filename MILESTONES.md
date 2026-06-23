@@ -25,4 +25,4 @@
 - Full-split scores confirm the core claim: the lambda `0.7` merged model slightly improves accuracy over the instruction-tuned endpoint (29.42 vs. 29.34) while substantially reducing ECE (0.240 vs. 0.329).
 
 ## Stop Justification
-- Stopping at `core_claim`: the full primary experiment now runs end-to-end from downloaded checkpoints through independent evaluation, and the reproduced scores support the paper's central alignment-calibration trade-off claim. Higher milestones would require additional paper settings such as SLERP rows or other model families.
+- Completed at milestone `core_claim`.

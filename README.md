@@ -1,0 +1,180 @@
+# Overview
+
+- **Paper ID:** 2510.17426
+- **Title:** Navigating the Alignment-Calibration Trade-off: A Pareto-Superior Frontier via Model Merging
+- **Domain:** Large Language Models / Alignment / Calibration / Model Merging
+- **TL;DR:** The paper shows that instruction tuning can badly damage calibration, and that simple post-hoc merging between base and instruction-tuned checkpoints can recover calibration while improving or preserving task accuracy.
+
+## Short Summary
+
+The paper reframes the alignment tax as a joint capability and calibration problem. Across Gemma-3 and Qwen2.5 models, instruction tuning often leaves benchmark accuracy mixed but increases Expected Calibration Error by a large margin, making models overconfident. The authors create intermediate checkpoints between each base model and its instruction-tuned counterpart using model merging, primarily SLERP, and evaluate the resulting capability-calibration frontier. They find intermediate models that Pareto-dominate the instruction-tuned parent, especially at larger model scales.
+
+## Key Results
+
+- On MMLU-Pro, instruction tuning substantially worsens ECE across all reported models; for example, Gemma-3-12B changes from 0.02 ECE as a base model to 0.53 ECE as an instruction-tuned model.
+- Intermediate merged checkpoints can exceed both parent models on accuracy while lowering ECE relative to the instruction-tuned checkpoint.
+- The effect is reported across MMLU-Pro, GPQA, BBH, MATH Level 5, IFEval, NoveltyBench, and SimBench, with robustness checks using SLERP, linear interpolation, and DARE-TIES.
+
+---
+
+# Problem Definition
+
+## Research Question
+
+How can an open-weight language model be improved after alignment so that it is both capable and reliable? The benchmark asks whether a candidate system can improve task performance on challenging reasoning and instruction-following evaluations while avoiding the common failure mode where aligned models become overconfident and poorly calibrated.
+
+The problem is not just to maximize accuracy. A successful system must preserve or recover probabilistic reliability: when the model assigns high confidence to an answer, that confidence should correspond to the observed chance of being correct. The evaluation therefore treats calibration as a first-class constraint alongside benchmark accuracy.
+
+## Why It Matters
+
+Instruction tuning and other alignment procedures can make models easier to use, but they can also change the model's uncertainty estimates and output distribution. Systems that are accurate but severely overconfident are harder to trust, harder to route, and less useful in decision settings where uncertainty matters. A benchmark that scores both capability and calibration makes it harder to improve one property by silently damaging the other.
+
+## Success Criteria
+
+A successful submission produces a model variant for the fixed open-weight model family that:
+
+- Improves or matches the aligned model's accuracy on knowledge, reasoning, math, and instruction-following tasks.
+- Reduces calibration error relative to the aligned model on multiple-choice and exact-answer tasks.
+- Maintains instruction-following behavior rather than reverting to a less usable base-model interface.
+- Shows that the capability and calibration gains are not isolated to one dataset or one model scale.
+- Does not rely on larger models, extra benchmark training data, test-set leakage, or evaluation-specific prompting shortcuts.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper argues that the alignment tax is not only a drop in task accuracy; it is also a severe calibration cost. Instruction-tuned models often become much more confident without a matching increase in correctness. The paper's main contribution is showing that this capability-calibration trade-off can be navigated with post-hoc model merging between a pre-trained model and its instruction-tuned counterpart.
+
+## Approach
+
+For each model family and scale, the paper starts from two checkpoints with the same architecture: the pre-trained base model and the officially released instruction-tuned model. It creates a sequence of intermediate checkpoints by interpolating the two sets of weights with a coefficient lambda in `[0, 1]`, where `0` recovers the base model and `1` recovers the instruction-tuned model.
+
+The primary implementation uses spherical linear interpolation (SLERP) through MergeKit. The authors also test linear interpolation and DARE-TIES to check whether the finding depends on one merging algorithm. The procedure is post-hoc: it does not require new training data, gradient updates, or GPU-based optimization to create the merged checkpoints.
+
+The merged checkpoints are evaluated on task accuracy and calibration. The authors trace the frontier between capability and calibration across lambda values and identify intermediate checkpoints that dominate the instruction-tuned parent: they retain or improve benchmark accuracy while substantially lowering ECE.
+
+## Main Claims
+
+Primary claims:
+
+- Instruction tuning consistently damages calibration, even when task accuracy improves or changes only slightly.
+- Interpolating between base and instruction-tuned weights reveals Pareto-superior checkpoints that improve accuracy relative to the instruction-tuned model while recovering part of the calibration lost during alignment.
+- The effect appears across model families, model sizes, benchmark types, and several merging algorithms.
+
+Secondary claims:
+
+- Larger models show smoother and more robust performance curves, with stronger peak gains and more stable optimal interpolation regions.
+- The calibration failure is driven by confidence inflation: instruction-tuned models assign much higher confidence without proportional accuracy gains.
+- Restoring calibration can also improve generative diversity and distributional prediction quality, not only multiple-choice benchmark behavior.
+- Extending the instruction-tuning direction beyond the aligned model with lambda greater than 1 causes broad performance and calibration collapse.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The benchmark has benefit metrics and constraint metrics.
+
+Benefit metrics:
+
+- **Accuracy**: task-level accuracy for multiple-choice and exact-answer benchmarks. Higher is better.
+- **Strict instruction-following accuracy**: the fraction of IFEval prompts where all verifiable instructions are satisfied under the strict scoring mode. Higher is better.
+- **Generation utility**: quality-oriented score for open-ended generation benchmarks when included. Higher is better.
+- **Distributional prediction score**: task score for human-behavior simulation benchmarks when included. Higher is better.
+
+Constraint metrics:
+
+- **Expected Calibration Error (ECE)**: confidence calibration error on answerable benchmark items. Lower is better. ECE should be computed from the model's answer confidence and correctness using the same binning convention across all submitted systems.
+- **Mean prediction confidence**: average confidence assigned to selected answers. This is diagnostic rather than a standalone objective; strong results should not come from confidence inflation disconnected from accuracy.
+- **Diversity or distinctness**: output diversity on open-ended generation when included. Higher is better, and it guards against improvements that collapse output variety.
+- **Resource parity**: model family, parameter scale, benchmark data, and evaluation protocol must remain fixed according to `scoring/CONSTRAINTS.md`.
+
+## Baselines and Targets
+
+Primary comparisons are against the released pre-alignment base model and its aligned instruction-tuned counterpart for the same architecture and scale. The base model is typically better calibrated but less instruction-following; the aligned model is the main usability baseline but often has much worse ECE.
+
+The headline target is Pareto improvement over the aligned baseline: higher task accuracy with lower ECE on the same benchmark. The paper reports this effect across Gemma-3 and Qwen2.5 model families, including MMLU-Pro, GPQA, BBH, MATH Level 5, and IFEval. Reported calibration degradation from instruction tuning is large on MMLU-Pro: for example, Gemma-3-12B changes from 42.4% accuracy and 0.02 ECE in the base model to 39.8% accuracy and 0.53 ECE in the aligned model, while Qwen2.5-7B changes from 43.6% accuracy and 0.06 ECE to 43.1% accuracy and 0.45 ECE. Good submissions should recover a meaningful portion of this calibration loss without losing the aligned model's capability and interface benefits.
+
+Secondary targets include robustness across model sizes, consistency across multiple benchmark families, and preservation of generative diversity or distributional prediction quality when those optional evaluations are run.
+
+## Evaluation Protocol
+
+Use the same model family, scale, tokenizer, precision, and prompting format for all compared systems. For aligned-chat models, apply the same chat template during evaluation whenever the baseline uses one. For base-model comparisons, use the benchmark's standard completion format.
+
+Run benchmark inference in BF16 where supported. Follow the Open LLM Leaderboard evaluation settings used by the paper: MMLU-Pro 5-shot, GPQA 0-shot, BBH 3-shot, MATH Level 5 4-shot, and IFEval 0-shot strict scoring. Do not use accuracy normalization when computing calibration because raw answer probabilities are required for ECE.
+
+For multiple-choice tasks, record both the selected answer and the probability or normalized confidence assigned to that answer. Compute accuracy and ECE from the same evaluated examples. Report results per dataset and aggregate only after per-dataset metrics are available.
+
+Use deterministic decoding for scored answer extraction unless the benchmark explicitly requires sampling. For generation-diversity evaluations, fix sampling parameters and random seeds across all systems.
+
+Do not tune on the test examples. Any search over candidate systems must use held-out development subsets or a predetermined validation split, and the final reported scores must come from a single locked evaluation run.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 19m | **GPU**: 0.3h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-23 00:00] - none
+- Read the paper and identified the central reproduction target: MMLU-Pro accuracy/calibration recovery from post-hoc interpolation between pretrained and instruction-tuned Qwen2.5-1.5B checkpoints.
+- Implemented the actual paper procedure for the first experiment: tensor-level PT/IT model interpolation and next-token multiple-choice scoring.
+- Prepared a GPU smoke job; no execution milestone is claimed until the job finishes successfully.
+
+### [2026-06-23 18:35] - method_runs
+- Job `ffdb0dd8-9e9` completed successfully on one GPU.
+- Ran the actual PT/IT linear interpolation pipeline for Qwen2.5-1.5B at lambdas `0`, `0.7`, and `1` on 20 MMLU-Pro examples.
+- Wrote prediction artifacts and `scoring/scores.json`; `python validate.py --compare` passed.
+
+### [2026-06-23 18:41] - core_claim
+- Job `48597d77-e57` completed successfully on one GPU.
+- Evaluated Qwen2.5-1.5B pretrained, instruction-tuned, and linear lambda `0.7` states on a deterministic 3000-example MMLU-Pro subset.
+- The lambda `0.7` merged model improved accuracy over the instruction-tuned endpoint (29.63 vs. 29.40) while reducing ECE (0.237 vs. 0.327), supporting the paper's alignment-calibration trade-off claim.
+
+### [2026-06-23 20:25] - core_claim
+- Job `4ca93686-0d5` completed successfully on one GPU.
+- Evaluated the same Qwen2.5-1.5B pretrained, instruction-tuned, and linear lambda `0.7` states on the full 12,032-example MMLU-Pro test split.
+- Full-split scores confirm the core claim: the lambda `0.7` merged model slightly improves accuracy over the instruction-tuned endpoint (29.42 vs. 29.34) while substantially reducing ECE (0.240 vs. 0.329).
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
