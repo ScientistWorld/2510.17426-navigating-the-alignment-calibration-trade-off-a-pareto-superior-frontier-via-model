@@ -11,6 +11,7 @@
 - Job `ffdb0dd8-9e9` completed the actual paper method end-to-end for lambdas `0`, `0.7`, and `1`, establishing `method_runs`.
 - Job `48597d77-e57` reproduced the core claim on a 3000-example MMLU-Pro subset: the lambda `0.7` merged model preserved/improved accuracy while reducing ECE relative to the instruction-tuned endpoint.
 - Job `4ca93686-0d5` reproduced the same core claim on the full 12,032-example MMLU-Pro test split.
+- On 2026-06-23, the target was expanded to include the paper's visible Qwen2.5-1.5B linear λ=0.8 and λ=0.9 rows for a fuller frontier check.
 
 ## Results
 
@@ -39,10 +40,13 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 - Qwen2.5-1.5B pretrained: accuracy 28.7, ECE 0.06.
 - Qwen2.5-1.5B instruction-tuned: accuracy 28.1, ECE 0.33.
 - Linear interpolation lambda 0.7: accuracy 29.3, ECE 0.134.
+- Linear interpolation lambda 0.8: accuracy 29.32, ECE 0.150.
+- Linear interpolation lambda 0.9: accuracy 29.26, ECE 0.163.
 
 ## Remaining
 
-- Add SLERP or additional lambda settings to pursue higher milestones.
+- Run the queued λ=0.8 and λ=0.9 full-split job and compare against existing endpoint and λ=0.7 artifacts.
+- Add SLERP or additional model families if more GPU budget remains after the linear frontier.
 - Extend the gym to additional paper model families if more GPU budget is allocated.
 
 ## Issues
@@ -54,4 +58,4 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 ## Deviations from Paper
 
 - Initial smoke test used a 20-example MMLU-Pro subset for execution validation only. This supports `method_runs`, not `core_claim`; a larger subset or full split is needed for the claim.
-- The final `core_claim` result uses the full 12,032-example MMLU-Pro test split and the paper-visible linear interpolation row at lambda `0.7`. The exact SLERP rows for this model were not included in this reproduction.
+- The current `core_claim` result uses the full 12,032-example MMLU-Pro test split and the paper-visible linear interpolation row at lambda `0.7`. The exact SLERP rows for Qwen2.5-1.5B are not recoverable from the markdown table, so the next expansion uses additional visible linear interpolation rows.

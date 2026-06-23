@@ -29,6 +29,16 @@
           "type": "proposed",
           "accuracy": 29.3,
           "ece": 0.134
+        },
+        "qwen25_15b_linear_lambda_0p8": {
+          "type": "proposed",
+          "accuracy": 29.32,
+          "ece": 0.15
+        },
+        "qwen25_15b_linear_lambda_0p9": {
+          "type": "proposed",
+          "accuracy": 29.26,
+          "ece": 0.163
         }
       }
     }

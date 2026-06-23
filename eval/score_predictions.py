@@ -59,17 +59,27 @@ def method_name(rows: list[dict]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--manifest", default="checkpoints/qwen25_15b_mmlu_pro/manifest.json")
+    parser.add_argument(
+        "--manifest",
+        nargs="+",
+        default=["checkpoints/qwen25_15b_mmlu_pro/manifest.json"],
+        help="One or more method manifests to combine into one scores.json experiment.",
+    )
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
-    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    results = {}
-    for pred_file in manifest["prediction_files"]:
-        rows = load_jsonl(Path(pred_file))
-        results[method_name(rows)] = metrics_for(rows)
+    manifests = [json.loads(Path(path).read_text(encoding="utf-8")) for path in args.manifest]
+    experiment_names = {manifest["experiment"] for manifest in manifests}
+    if len(experiment_names) != 1:
+        raise ValueError(f"Cannot combine manifests from different experiments: {sorted(experiment_names)}")
 
-    scores = {"experiments": {manifest["experiment"]: {"results": results}}}
+    results = {}
+    for manifest in manifests:
+        for pred_file in manifest["prediction_files"]:
+            rows = load_jsonl(Path(pred_file))
+            results[method_name(rows)] = metrics_for(rows)
+
+    scores = {"experiments": {manifests[0]["experiment"]: {"results": results}}}
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scores, indent=2, sort_keys=True), encoding="utf-8")
