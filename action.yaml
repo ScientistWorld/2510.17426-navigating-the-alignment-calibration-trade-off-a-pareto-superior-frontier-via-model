@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run the larger core-claim attempt: Qwen2.5-1.5B PT/IT linear interpolation for lambdas 0, 0.7, and 1 on a deterministic 3000-example MMLU-Pro subset. This should test whether lambda 0.7 preserves accuracy while improving ECE over the instruction-tuned endpoint."
+milestone: core_claim
+notes: "Core claim is supported on a 3000-example subset. Run the full 12,032-example MMLU-Pro split for Qwen2.5-1.5B PT/IT linear interpolation at lambdas 0, 0.7, and 1 to remove the subset-size caveat and strengthen the reproduced result."

@@ -5,4 +5,4 @@ set -euo pipefail
 
 cd /home/user
 
-MMLU_PRO_LIMIT="${MMLU_PRO_LIMIT:-3000}" bash scripts/run.sh
+MMLU_PRO_LIMIT="${MMLU_PRO_LIMIT:-12032}" bash scripts/run.sh

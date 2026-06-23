@@ -16,7 +16,7 @@ for path in [
         raise SystemExit(f"Missing required artifact: {path}. Run scripts/download.sh before submitting.")
 PY
 
-DATA_LIMIT="${MMLU_PRO_LIMIT:-3000}"
+DATA_LIMIT="${MMLU_PRO_LIMIT:-12032}"
 DATASET="data/mmlu_pro_eval_${DATA_LIMIT}.jsonl"
 OUTPUT="${OUTPUT_DIR:-checkpoints/qwen25_15b_mmlu_pro_${DATA_LIMIT}}"
 

@@ -9,6 +9,7 @@
 - Shell entry points exist for download, method execution, baseline endpoints, evaluation, and end-to-end reproduction.
 - Continuation audit on 2026-06-23 found no existing prediction artifacts or `scores.json`; execution still needs to be verified by a compute job.
 - Job `ffdb0dd8-9e9` completed the actual paper method end-to-end for lambdas `0`, `0.7`, and `1`, establishing `method_runs`.
+- Job `48597d77-e57` reproduced the core claim on a 3000-example MMLU-Pro subset: the lambda `0.7` merged model preserved/improved accuracy while reducing ECE relative to the instruction-tuned endpoint.
 
 ## Results
 
@@ -18,6 +19,12 @@ Smoke-test reproduced scores on 20 MMLU-Pro examples:
 - Qwen2.5-1.5B instruction-tuned: accuracy 25.0, ECE 0.322.
 - Linear interpolation lambda 0.7: accuracy 25.0, ECE 0.315.
 
+Core-claim reproduced scores on 3000 MMLU-Pro examples:
+
+- Qwen2.5-1.5B pretrained: accuracy 27.63, ECE 0.085.
+- Qwen2.5-1.5B instruction-tuned: accuracy 29.40, ECE 0.327.
+- Linear interpolation lambda 0.7: accuracy 29.63, ECE 0.237.
+
 Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 - Qwen2.5-1.5B pretrained: accuracy 28.7, ECE 0.06.
@@ -26,8 +33,8 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 ## Remaining
 
-- Run a larger MMLU-Pro subset before claiming `core_claim`; the 20-example smoke run is too noisy to support the paper's accuracy/calibration trade-off claim.
-- Add SLERP or additional lambda settings if GPU budget remains after the core claim is supported.
+- Run the full MMLU-Pro split to reduce the remaining subset-size deviation.
+- Add SLERP or additional lambda settings if GPU budget remains after the full-split check.
 
 ## Issues
 
@@ -38,3 +45,4 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 ## Deviations from Paper
 
 - Initial smoke test used a 20-example MMLU-Pro subset for execution validation only. This supports `method_runs`, not `core_claim`; a larger subset or full split is needed for the claim.
+- The current `core_claim` result uses a deterministic 3000-example subset of MMLU-Pro rather than the full 12,032-example test split. A full-split run has been configured as the next job.
