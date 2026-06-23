@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Continuation audit found no existing outputs. Submit the existing GPU smoke test for the paper's PT/IT linear interpolation method on Qwen2.5-1.5B and a small MMLU-Pro subset; success should establish method_runs, while core_claim needs a larger follow-up."
+notes: "Retry GPU smoke test after fixing tied lm_head/model.embed_tokens checkpoint handling in the merge path. Runs Qwen2.5-1.5B PT/IT linear interpolation on 20 MMLU-Pro examples for lambdas 0, 0.7, and 1; success should establish method_runs."

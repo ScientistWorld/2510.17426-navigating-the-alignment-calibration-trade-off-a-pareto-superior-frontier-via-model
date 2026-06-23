@@ -106,6 +106,19 @@ def read_tensor(file_path: Path, key: str) -> torch.Tensor:
         return handle.get_tensor(key)
 
 
+def resolve_tensor_key(key: str, tensor_map: dict[str, Path], config) -> str | None:
+    """Map model state keys to checkpoint tensor keys for tied-weight checkpoints."""
+    if key in tensor_map:
+        return key
+    if (
+        key == "lm_head.weight"
+        and getattr(config, "tie_word_embeddings", False)
+        and "model.embed_tokens.weight" in tensor_map
+    ):
+        return "model.embed_tokens.weight"
+    return None
+
+
 def copy_tokenizer_files(source: Path, target: Path) -> None:
     target.mkdir(parents=True, exist_ok=True)
     for name in [
@@ -139,14 +152,22 @@ def build_model(base_dir: Path, instruct_dir: Path, lam: float, method: str, dev
     instruct_map = load_tensor_map(instruct_dir)
     state = model.state_dict()
 
-    missing = [key for key in state if key not in base_map or key not in instruct_map]
+    missing = [
+        key
+        for key in state
+        if resolve_tensor_key(key, base_map, config) is None
+        or resolve_tensor_key(key, instruct_map, config) is None
+    ]
     if missing:
         raise KeyError(f"Missing tensors for merge: {missing[:5]}")
 
     with torch.no_grad():
         for key, param in state.items():
-            base_tensor = read_tensor(base_map[key], key)
-            instruct_tensor = read_tensor(instruct_map[key], key)
+            base_key = resolve_tensor_key(key, base_map, config)
+            instruct_key = resolve_tensor_key(key, instruct_map, config)
+            assert base_key is not None and instruct_key is not None
+            base_tensor = read_tensor(base_map[base_key], base_key)
+            instruct_tensor = read_tensor(instruct_map[instruct_key], instruct_key)
             if method == "linear":
                 merged = ((1.0 - lam) * base_tensor.float() + lam * instruct_tensor.float()).to(param.dtype)
             elif method == "slerp":

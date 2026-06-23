@@ -29,6 +29,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 - The exact SLERP rows for Qwen2.5-1.5B are poorly recovered in the markdown conversion, so the first target uses the paper's visible linear interpolation row at lambda 0.7.
 - No reproduced scores exist yet, so the current milestone remains `none` until the submitted smoke job completes successfully.
+- Job `8f567f3f-cce` generated the lambda 0 endpoint predictions, then failed during the lambda 0.7 merge because the checkpoints use tied embeddings and do not store a separate `lm_head.weight`; `method/merge_predict.py` now resolves that key to `model.embed_tokens.weight` when `tie_word_embeddings` is true.
 
 ## Deviations from Paper
 

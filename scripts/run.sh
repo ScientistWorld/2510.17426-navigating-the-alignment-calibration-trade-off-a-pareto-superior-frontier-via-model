@@ -24,5 +24,5 @@ if [ ! -s data/mmlu_pro_eval.jsonl ]; then
     --seed 2026
 fi
 
-EVAL_LIMIT="${EVAL_LIMIT:-40}" MERGE_METHOD="${MERGE_METHOD:-linear}" LAMBDAS="${LAMBDAS:-0,0.7,1}" bash scripts/method.sh
+EVAL_LIMIT="${EVAL_LIMIT:-20}" MERGE_METHOD="${MERGE_METHOD:-linear}" LAMBDAS="${LAMBDAS:-0,0.7,1}" bash scripts/method.sh
 python validate.py --compare
