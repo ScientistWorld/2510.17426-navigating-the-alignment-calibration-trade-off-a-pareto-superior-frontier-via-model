@@ -12,6 +12,7 @@
 - Job `48597d77-e57` reproduced the core claim on a 3000-example MMLU-Pro subset: the lambda `0.7` merged model preserved/improved accuracy while reducing ECE relative to the instruction-tuned endpoint.
 - Job `4ca93686-0d5` reproduced the same core claim on the full 12,032-example MMLU-Pro test split.
 - On 2026-06-23, the target was expanded to include the paper's visible Qwen2.5-1.5B linear λ=0.8 and λ=0.9 rows for a fuller frontier check.
+- Continuation audit on 2026-06-23 confirmed that the method is real PT/IT weight interpolation, the evaluator reads saved prediction artifacts without importing `method/`, and the existing full-run scores are reproducible from the saved manifest.
 
 ## Results
 
@@ -54,6 +55,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 - The exact SLERP rows for Qwen2.5-1.5B are poorly recovered in the markdown conversion, so the first target uses the paper's visible linear interpolation row at lambda 0.7.
 - Job `8f567f3f-cce` generated the lambda 0 endpoint predictions, then failed during the lambda 0.7 merge because the checkpoints use tied embeddings and do not store a separate `lm_head.weight`; `method/merge_predict.py` now resolves that key to `model.embed_tokens.weight` when `tie_word_embeddings` is true.
 - The 20-example smoke run does not show the paper's reported calibration recovery; this is expected to be noisy and is not used for `core_claim`.
+- `scripts/reproduce.sh` previously delegated to the incremental frontier run and could depend on pre-existing endpoint artifacts. It now regenerates the full linear scoring frontier from scratch once data and model downloads are present.
 
 ## Deviations from Paper
 
