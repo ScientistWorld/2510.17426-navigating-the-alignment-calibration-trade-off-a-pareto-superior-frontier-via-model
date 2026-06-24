@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 09:39] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Rephrased method-agnostic scoring guidance to describe the benchmark and artifact interface without exposing the paper method.
+- Verified download endpoints, re-ran full/train/test evaluators, and confirmed `python validate.py --compare` passes.
+
 ### [2026-06-24 09:33] - core_claim_plus
 - Audited the packaged reproduction and kept the milestone at `core_claim_plus`: saved full-split artifacts still reproduce the Qwen2.5-1.5B MMLU-Pro linear frontier.
 - Generalized `eval/score_predictions.py` so manifests can provide explicit method names, and the evaluator now verifies prediction rows against the declared dataset before scoring.

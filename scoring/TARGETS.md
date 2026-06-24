@@ -2,7 +2,7 @@
 
 ## qwen25_15b_mmlu_pro_linear
 
-Evaluate multiple-choice answer quality and calibration on MMLU-Pro using the same Qwen2.5-1.5B parent pair and the reported intermediate linear interpolation settings.
+Evaluate multiple-choice answer quality and calibration on MMLU-Pro for the fixed Qwen2.5-1.5B benchmark instance. Submitted systems must use the same model scale, tokenizer, data split, and prediction-artifact format so accuracy and calibration are comparable across candidate variants and fixed baselines.
 
 Metrics:
 
@@ -12,4 +12,4 @@ Metrics:
 - `macro_category_accuracy`: unweighted mean accuracy across MMLU-Pro categories; higher is better.
 - `worst_category_accuracy`: lowest per-category accuracy; higher is better.
 
-The target is to improve answer accuracy without losing calibration quality. A valid improvement must report the headline accuracy/ECE pair plus the distributional and category-robustness metrics for endpoint baselines and each submitted merge coefficient.
+The target is to improve answer accuracy without losing calibration quality. A valid improvement must report the headline accuracy/ECE pair plus the distributional and category-robustness metrics for the fixed baselines and each submitted candidate.
