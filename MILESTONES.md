@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 10:17] - core_claim_plus
+- Job `cb805347-827` completed the full 12,032-example Qwen2.5-1.5B MMLU-Pro frontier with category-matched 5-shot prompts.
+- Refreshed `scores.json`, `scores_train.json`, and `scores_test.json`; `python validate.py --compare` passed.
+- Confirmed the 5-shot frontier still supports the core claim: intermediate linear merges lower ECE versus the instruction-tuned endpoint, and lambda `0.9` also improves accuracy.
+
 ### [2026-06-24 09:50] - core_claim_plus
 - Final verification found that the saved full-split scores were generated before the 5-shot MMLU-Pro prompt update, while the paper specifies a 5-shot setup.
 - Kept the current milestone based on the completed full-split frontier, but submitted a protocol-refresh job so final scoring artifacts come from the packaged 5-shot reproduction path.

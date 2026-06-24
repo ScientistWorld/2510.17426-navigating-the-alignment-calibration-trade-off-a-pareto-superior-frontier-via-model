@@ -2,13 +2,13 @@
 
 ## Initial Assessment
 
-The workspace already contained a working `core_claim_plus` reproduction. The method artifacts, baseline artifacts, full MMLU-Pro prediction manifests, visible train/test slices, and reusable evaluator were present. `validate.py --compare` had previously passed, and the reproduced scores plausibly support the paper's central alignment-calibration trade-off claim on the fixed Qwen2.5-1.5B MMLU-Pro setting.
+The workspace contained a working `core_claim_plus` reproduction and a reusable evaluator. During final verification, the saved full-split artifacts were found to predate the 5-shot MMLU-Pro prompt path required by the paper protocol, so a protocol-refresh job was submitted before final sign-off.
 
 ## Issues Found
 
 - Minor: `scoring/EXPERIMENTS.md` and `scoring/TARGETS.md` used solution-specific wording in files that should remain method-agnostic or method-safe.
-- Minor: the worktree contained unrelated dirty system/log artifacts from prior turns.
-- Critical, pending refresh: the current saved full-split score artifacts were generated with the earlier zero-shot prompt template, while the paper specifies a 5-shot MMLU-Pro setup. The method and scripts now implement the 5-shot path, but those artifacts must be regenerated before final sign-off.
+- Minor: generated scheduler logs were tracked from earlier runs.
+- Resolved critical issue: the saved full-split score artifacts were generated with the earlier zero-shot prompt template, while the paper specifies a 5-shot MMLU-Pro setup.
 
 ## Fixes Applied
 
@@ -19,12 +19,13 @@ The workspace already contained a working `core_claim_plus` reproduction. The me
 - Re-ran the standalone evaluator, train/test evaluators, and `python validate.py --compare`.
 - Updated `scripts/reproduce.sh` so the 5-shot reproduction refreshes `scores.json`, `scores_train.json`, and `scores_test.json` before validation.
 - Added `jobs/` to `.gitignore` and removed generated scheduler logs from the tracked index.
+- Ran job `cb805347-827`, which produced a manifest with `n_shots: 5`, five 12,032-row prediction files, refreshed public/train/test scores, and passed `python validate.py --compare`.
 
 ## Final Judgment
 
-The workspace is structurally ready, but final gym sign-off should wait for the submitted 5-shot artifact refresh. From-scratch agents can understand the problem from the method-agnostic files and reuse the evaluator with any method that emits the documented prediction artifacts. Improve-mode agents can build on the reproduced method and compare against a nontrivial accuracy/calibration scoring suite once the refreshed scores are written.
+The workspace is ready to serve as a research gym. From-scratch agents can understand the problem from the method-agnostic files and reuse the evaluator with any method that emits the documented prediction artifacts. Improve-mode agents can build on the reproduced method and compare against a nontrivial accuracy/calibration scoring suite. The final 5-shot scores support the paper's core claim on Qwen2.5-1.5B MMLU-Pro: intermediate linear merges reduce ECE relative to the instruction-tuned endpoint, and lambda `0.9` also improves accuracy.
 
 - Milestone: core_claim_plus
-- Ready for gym use: partial
-- Confidence: medium
-- Key limitation: current saved scores predate the 5-shot prompt refresh; a GPU job is being submitted to regenerate them under the paper's stated MMLU-Pro setup.
+- Ready for gym use: yes
+- Confidence: high
+- Key limitation: reproduction covers the Qwen2.5-1.5B MMLU-Pro linear frontier rather than the full paper-wide matrix of model families, datasets, and merge methods.
