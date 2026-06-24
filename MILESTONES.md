@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 00:35] - core_claim_plus
+- Continuation audit restored `core_claim_plus`: `method/merge_predict.py` implements the paper's actual post-hoc PT/IT weight interpolation, and `eval/score_predictions.py` independently scores saved prediction artifacts.
+- Re-ran `scripts/evaluate.sh` and `python validate.py --compare`; the full-split Qwen2.5-1.5B MMLU-Pro linear frontier scores regenerate from saved manifests and pass validation.
+- Patched the standalone evaluator default so it targets the packaged full reproduction manifest, with a fallback to the existing full-run manifests in this workspace.
+
 ### [2026-06-24 00:06] - core_claim_plus
 - Full 12,032-example MMLU-Pro reproduction is packaged and validated for the Qwen2.5-1.5B PT/IT linear frontier.
 - Reproduced endpoint baselines and three intermediate merge coefficients (`lambda=0.7`, `0.8`, `0.9`) with both accuracy and ECE.

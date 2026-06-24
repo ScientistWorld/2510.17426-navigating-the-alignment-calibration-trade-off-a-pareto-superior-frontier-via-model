@@ -14,6 +14,8 @@
 - On 2026-06-23, the target was expanded to include the paper's visible Qwen2.5-1.5B linear λ=0.8 and λ=0.9 rows for a fuller frontier check.
 - Continuation audit on 2026-06-23 confirmed that the method is real PT/IT weight interpolation, the evaluator reads saved prediction artifacts without importing `method/`, and the existing full-run scores are reproducible from the saved manifest.
 - Job `3046bd33-d88` completed the expanded full-split frontier for λ=0.8 and λ=0.9 and validated the combined scores.
+- Continuation audit on 2026-06-24 verified that the implementation is a real PT/IT model interpolation pipeline rather than a surrogate, that `eval/` scores saved artifacts without importing `method/`, and that `scripts/evaluate.sh` can regenerate the full-split scores from the saved manifests.
+- `scripts/evaluate.sh` now defaults to the packaged full reproduction manifest when present and falls back to the existing full-run manifests, so standalone evaluation no longer silently targets the earlier smoke run.
 
 ## Results
 
@@ -59,6 +61,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 - The 20-example smoke run does not show the paper's reported calibration recovery; this is expected to be noisy and is not used for `core_claim`.
 - `scripts/reproduce.sh` previously delegated to the incremental frontier run and could depend on pre-existing endpoint artifacts. It now regenerates the full linear scoring frontier from scratch once data and model downloads are present.
 - `scripts/run.sh` now calls `scripts/reproduce.sh`, so the compute-node entry point also regenerates the full scored frontier instead of depending on ignored checkpoint artifacts.
+- `scripts/evaluate.sh` previously defaulted to the early partial manifest. The continuation audit fixed the default path logic and verified no-argument evaluation against the full-split artifacts.
 
 ## Deviations from Paper
 
