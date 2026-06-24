@@ -13,6 +13,7 @@
 - Job `4ca93686-0d5` reproduced the same core claim on the full 12,032-example MMLU-Pro test split.
 - On 2026-06-23, the target was expanded to include the paper's visible Qwen2.5-1.5B linear λ=0.8 and λ=0.9 rows for a fuller frontier check.
 - Continuation audit on 2026-06-23 confirmed that the method is real PT/IT weight interpolation, the evaluator reads saved prediction artifacts without importing `method/`, and the existing full-run scores are reproducible from the saved manifest.
+- Job `3046bd33-d88` completed the expanded full-split frontier for λ=0.8 and λ=0.9 and validated the combined scores.
 
 ## Results
 
@@ -33,8 +34,10 @@ Final reproduced scores on the full 12,032-example MMLU-Pro test split:
 - Qwen2.5-1.5B pretrained: accuracy 27.36, ECE 0.088.
 - Qwen2.5-1.5B instruction-tuned: accuracy 29.34, ECE 0.329.
 - Linear interpolation lambda 0.7: accuracy 29.42, ECE 0.240.
+- Linear interpolation lambda 0.8: accuracy 29.76, ECE 0.269.
+- Linear interpolation lambda 0.9: accuracy 29.54, ECE 0.307.
 
-The merged model matches the paper's qualitative core result: it preserves the instruction-tuned model's accuracy while recovering a substantial amount of calibration quality.
+The merged models match the paper's qualitative core result: intermediate checkpoints improve accuracy over the instruction-tuned parent while recovering calibration quality. Lambda 0.7 gives the strongest calibration recovery among the reproduced intermediate points, while lambda 0.8 gives the highest reproduced accuracy.
 
 Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
@@ -46,8 +49,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 ## Remaining
 
-- Run the queued λ=0.8 and λ=0.9 full-split job and compare against existing endpoint and λ=0.7 artifacts.
-- Add SLERP or additional model families if more GPU budget remains after the linear frontier.
+- Add SLERP if the exact Qwen2.5-1.5B SLERP rows can be recovered from a cleaner paper source.
 - Extend the gym to additional paper model families if more GPU budget is allocated.
 
 ## Issues
@@ -60,4 +62,4 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 ## Deviations from Paper
 
 - Initial smoke test used a 20-example MMLU-Pro subset for execution validation only. This supports `method_runs`, not `core_claim`; a larger subset or full split is needed for the claim.
-- The current `core_claim` result uses the full 12,032-example MMLU-Pro test split and the paper-visible linear interpolation row at lambda `0.7`. The exact SLERP rows for Qwen2.5-1.5B are not recoverable from the markdown table, so the next expansion uses additional visible linear interpolation rows.
+- The current `core_claim_plus` result uses the full 12,032-example MMLU-Pro test split and the paper-visible linear interpolation rows at lambda `0.7`, `0.8`, and `0.9`. The exact SLERP rows for Qwen2.5-1.5B are not recoverable from the markdown table, so this reproduction focuses on the visible linear frontier.
