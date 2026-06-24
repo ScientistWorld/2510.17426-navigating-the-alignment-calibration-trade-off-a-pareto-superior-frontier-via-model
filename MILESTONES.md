@@ -18,4 +18,4 @@
 - The expanded frontier confirms that intermediate merged models improve accuracy over both parents while maintaining lower ECE than the instruction-tuned endpoint.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core claim is reproduced on the full MMLU-Pro split and expanded across multiple interpolation settings. Remaining paper rows require additional model families or garbled SLERP table values that are not necessary for the reusable core gym.
+- Completed at milestone `core_claim_plus`.
