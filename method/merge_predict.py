@@ -29,15 +29,37 @@ def load_examples(path: Path, limit: int | None) -> list[dict]:
     return examples
 
 
-def format_prompt(example: dict) -> str:
+def format_question(example: dict, include_answer: bool) -> str:
     options = "\n".join(
         f"{CHOICE_PREFIXES[i]}. {option}" for i, option in enumerate(example["options"])
     )
-    return (
+    prompt = (
         "Answer the following multiple-choice question. "
         "Choose the single best option and reply with only the letter.\n\n"
         f"Question: {example['question']}\n{options}\nAnswer:"
     )
+    if include_answer:
+        prompt += f" {CHOICE_PREFIXES[int(example['answer_index'])]}"
+    return prompt
+
+
+def load_fewshot_by_category(path: Path | None, n_shots: int) -> dict[str, list[dict]]:
+    if path is None or n_shots <= 0:
+        return {}
+    examples = load_examples(path, None)
+    grouped: dict[str, list[dict]] = {}
+    for example in examples:
+        grouped.setdefault(str(example.get("category") or "unknown"), []).append(example)
+    return grouped
+
+
+def format_prompt(example: dict, fewshot_by_category: dict[str, list[dict]], n_shots: int) -> str:
+    category = str(example.get("category") or "unknown")
+    shots = fewshot_by_category.get(category, [])[:n_shots]
+    if not shots:
+        return format_question(example, include_answer=False)
+    shot_text = "\n\n".join(format_question(shot, include_answer=True) for shot in shots)
+    return f"{shot_text}\n\n{format_question(example, include_answer=False)}"
 
 
 def option_logprobs(model, tokenizer, prompt: str, n_options: int, device: torch.device) -> list[float]:
@@ -187,7 +209,14 @@ def build_model(base_dir: Path, instruct_dir: Path, lam: float, method: str, dev
     return model.to(device).eval()
 
 
-def run_for_lambda(args, tokenizer, examples: list[dict], lam: float, device: torch.device) -> Path:
+def run_for_lambda(
+    args,
+    tokenizer,
+    examples: list[dict],
+    fewshot_by_category: dict[str, list[dict]],
+    lam: float,
+    device: torch.device,
+) -> Path:
     model = build_model(Path(args.base_model), Path(args.instruct_model), lam, args.merge_method, device)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -196,7 +225,7 @@ def run_for_lambda(args, tokenizer, examples: list[dict], lam: float, device: to
 
     with pred_path.open("w", encoding="utf-8") as handle:
         for idx, example in enumerate(examples):
-            prompt = format_prompt(example)
+            prompt = format_prompt(example, fewshot_by_category, args.n_shots)
             logprobs = option_logprobs(model, tokenizer, prompt, len(example["options"]), device)
             probs = probabilities_from_logprobs(logprobs)
             pred = int(max(range(len(probs)), key=lambda i: probs[i]))
@@ -230,6 +259,8 @@ def main() -> None:
     parser.add_argument("--base-model", default="data/downloads/models/Qwen2.5-1.5B")
     parser.add_argument("--instruct-model", default="data/downloads/models/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--dataset", default="data/mmlu_pro_eval.jsonl")
+    parser.add_argument("--fewshot-dataset", default="data/mmlu_pro_fewshot.jsonl")
+    parser.add_argument("--n-shots", type=int, default=5)
     parser.add_argument("--output-dir", default="checkpoints/qwen25_15b_mmlu_pro")
     parser.add_argument("--merge-method", choices=["slerp", "linear"], default="linear")
     parser.add_argument("--lambdas", default="0,0.7,1")
@@ -244,12 +275,18 @@ def main() -> None:
         raise FileNotFoundError("Missing local base/instruct model directories. Run scripts/download.sh first.")
     if not dataset.exists():
         raise FileNotFoundError(f"Missing evaluation dataset {dataset}. Run scripts/download.sh first.")
+    fewshot_path = Path(args.fewshot_dataset) if args.fewshot_dataset else None
+    if args.n_shots > 0 and (fewshot_path is None or not fewshot_path.exists()):
+        raise FileNotFoundError(
+            f"Missing few-shot dataset {fewshot_path}. Run scripts/download.sh first or pass --n-shots 0."
+        )
 
     tokenizer = AutoTokenizer.from_pretrained(instruct_model, local_files_only=True)
     examples = load_examples(dataset, args.limit)
+    fewshot_by_category = load_fewshot_by_category(fewshot_path, args.n_shots)
     device = torch.device(args.device)
     lambdas = [float(item) for item in args.lambdas.split(",") if item.strip()]
-    paths = [run_for_lambda(args, tokenizer, examples, lam, device) for lam in lambdas]
+    paths = [run_for_lambda(args, tokenizer, examples, fewshot_by_category, lam, device) for lam in lambdas]
 
     manifest = {
         "experiment": f"qwen25_15b_mmlu_pro_{args.merge_method}",
@@ -257,6 +294,8 @@ def main() -> None:
         "dataset": str(dataset),
         "base_model": str(base_model),
         "instruct_model": str(instruct_model),
+        "fewshot_dataset": str(fewshot_path) if fewshot_path else "",
+        "n_shots": args.n_shots,
         "prediction_files": [
             {
                 "path": str(path),

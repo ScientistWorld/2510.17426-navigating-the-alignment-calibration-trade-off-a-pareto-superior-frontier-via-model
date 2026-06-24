@@ -7,7 +7,10 @@ import argparse
 import json
 from pathlib import Path
 
-from datasets import load_dataset
+try:
+    from datasets import load_dataset
+except ModuleNotFoundError:  # Keep normalize_example importable for lightweight download fallbacks.
+    load_dataset = None
 
 
 def normalize_example(row: dict) -> dict:
@@ -53,6 +56,11 @@ def main() -> None:
     source = Path(args.input)
     if not source.exists():
         raise FileNotFoundError(f"Missing MMLU-Pro parquet: {source}")
+    if load_dataset is None:
+        raise ModuleNotFoundError(
+            "The 'datasets' package is required to convert parquet files. "
+            "Run environment/setup.sh or use data/mmlu_pro_rows_api.py for small online splits."
+        )
 
     dataset = load_dataset("parquet", data_files=str(source), split="train")
     dataset = dataset.shuffle(seed=args.seed).select(range(min(args.limit, len(dataset))))

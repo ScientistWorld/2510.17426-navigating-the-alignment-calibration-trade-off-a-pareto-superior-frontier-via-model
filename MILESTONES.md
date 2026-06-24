@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 09:45] - core_claim_plus
+- Kept the current milestone at `core_claim_plus` based on the already completed full-split linear frontier.
+- Added category-matched 5-shot MMLU-Pro prompting from the validation split to align the packaged run more closely with the paper's stated Open LLM Leaderboard setup.
+- Prepared a new GPU submission to regenerate the full Qwen2.5-1.5B linear frontier with the 5-shot prompt protocol.
+
 ### [2026-06-24 09:39] - core_claim_plus
 - Final verification kept the milestone at `core_claim_plus`.
 - Rephrased method-agnostic scoring guidance to describe the benchmark and artifact interface without exposing the paper method.
