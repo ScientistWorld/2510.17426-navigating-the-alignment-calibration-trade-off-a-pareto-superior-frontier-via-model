@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Regenerate the full Qwen2.5-1.5B MMLU-Pro linear frontier end-to-end via scripts/reproduce.sh; existing full-run scores support the core claim."
+notes: "Made script entrypoints repo-relative and verified download URLs, path references, and validation for fresh-clone packaging."

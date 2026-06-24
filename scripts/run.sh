@@ -4,6 +4,6 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 bash scripts/reproduce.sh

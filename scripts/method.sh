@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 python method/merge_predict.py \
   --base-model "${BASE_MODEL_DIR:-data/downloads/models/Qwen2.5-1.5B}" \

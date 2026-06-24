@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 mkdir -p data/downloads/models/Qwen2.5-1.5B
 mkdir -p data/downloads/models/Qwen2.5-1.5B-Instruct

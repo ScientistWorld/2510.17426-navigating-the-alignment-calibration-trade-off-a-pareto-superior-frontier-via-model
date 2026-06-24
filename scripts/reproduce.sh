@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 DATA_LIMIT="${MMLU_PRO_LIMIT:-12032}"
 DATASET="data/mmlu_pro_eval_${DATA_LIMIT}.jsonl"

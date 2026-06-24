@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 if [ "$#" -gt 0 ]; then
   python eval/train/score_predictions.py --manifest "$@" --output scoring/scores_train.json

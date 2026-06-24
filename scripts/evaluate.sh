@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 if [ "$#" -eq 0 ]; then
   if [ -s checkpoints/qwen25_15b_mmlu_pro_12032_reproduce/manifest.json ]; then
