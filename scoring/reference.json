@@ -7,11 +7,28 @@
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Overall multiple-choice accuracy on the evaluated MMLU-Pro slice."
         },
         "ece": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Expected calibration error over 10 confidence bins using the selected-answer confidence."
+        },
+        "brier_score": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Mean multiclass Brier score over answer-option probabilities, penalizing poorly calibrated full distributions."
+        },
+        "macro_category_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Unweighted mean of per-category accuracies, catching methods that overfit frequent MMLU-Pro domains."
+        },
+        "worst_category_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Lowest per-category accuracy, penalizing improvements that collapse on one evaluated subject area."
         }
       },
       "results": {
