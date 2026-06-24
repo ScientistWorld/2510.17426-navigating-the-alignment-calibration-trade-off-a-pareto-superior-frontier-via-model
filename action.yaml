@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over saved final prediction manifests; populate split scores."
+notes: "Hash train/test split over MMLU-Pro saved predictions; 25 train metrics, 25 test metrics; test accuracy averages 2.32 points below train, ECE/Brier slightly worse on test; no nulls, saturation, or method-key mismatch."
