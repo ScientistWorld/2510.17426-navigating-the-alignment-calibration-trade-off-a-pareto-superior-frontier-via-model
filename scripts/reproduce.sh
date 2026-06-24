@@ -47,4 +47,7 @@ MERGE_METHOD="${MERGE_METHOD:-linear}" \
 LAMBDAS="${LAMBDAS:-0,0.7,0.8,0.9,1}" \
 bash scripts/method.sh
 
+bash scripts/evaluate_train.sh "$OUTPUT/manifest.json"
+bash scripts/evaluate_test.sh "$OUTPUT/manifest.json"
+
 python validate.py --compare

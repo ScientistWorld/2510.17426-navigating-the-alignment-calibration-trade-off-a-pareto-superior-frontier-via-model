@@ -18,7 +18,7 @@
 - `scripts/evaluate.sh` now defaults to the packaged full reproduction manifest when present and falls back to the existing full-run manifests, so standalone evaluation no longer silently targets the earlier smoke run.
 - The main evaluator now verifies prediction artifacts against the dataset named in each manifest and supports explicit manifest-provided method names, so future methods are not required to use the paper reproduction's lambda row schema.
 - `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` now include the full declared metric set: accuracy, ECE, Brier score, macro category accuracy, and worst category accuracy.
-- As of 2026-06-24 09:45, `method/merge_predict.py` supports category-matched 5-shot MMLU-Pro prompts using `data/mmlu_pro_fewshot.jsonl`, generated from the official validation split. A new full-run job is being submitted to replace the earlier zero-shot artifacts with 5-shot artifacts.
+- As of 2026-06-24 09:45, `method/merge_predict.py` supports category-matched 5-shot MMLU-Pro prompts using `data/mmlu_pro_fewshot.jsonl`, generated from the official validation split. A final verification job is being submitted to replace the earlier zero-shot artifacts with 5-shot artifacts and refresh the public and held-out score files.
 
 ## Results
 
@@ -71,4 +71,4 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 
 - Initial smoke test used a 20-example MMLU-Pro subset for execution validation only. This supports `method_runs`, not `core_claim`; a larger subset or full split is needed for the claim.
 - The current `core_claim_plus` result uses the full 12,032-example MMLU-Pro test split and the paper-visible linear interpolation rows at lambda `0.7`, `0.8`, and `0.9`. The exact SLERP rows for Qwen2.5-1.5B are not recoverable from the markdown table, so this reproduction focuses on the visible linear frontier.
-- The completed full-split scores were generated with the earlier zero-shot prompt template. The packaged method now uses 5-shot validation demonstrations by default, and the next submitted job will regenerate the scores with that protocol.
+- The completed full-split scores were generated with the earlier zero-shot prompt template. The packaged method now uses 5-shot validation demonstrations by default, and the final verification submission will regenerate the scores with that protocol.

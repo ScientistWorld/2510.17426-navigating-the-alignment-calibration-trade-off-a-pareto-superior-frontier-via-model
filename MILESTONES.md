@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-24 09:50] - core_claim_plus
+- Final verification found that the saved full-split scores were generated before the 5-shot MMLU-Pro prompt update, while the paper specifies a 5-shot setup.
+- Kept the current milestone based on the completed full-split frontier, but submitted a protocol-refresh job so final scoring artifacts come from the packaged 5-shot reproduction path.
+- Updated `scripts/reproduce.sh` so the 5-shot run refreshes `scores.json`, `scores_train.json`, and `scores_test.json` before validation.
+
 ### [2026-06-24 09:45] - core_claim_plus
 - Kept the current milestone at `core_claim_plus` based on the already completed full-split linear frontier.
 - Added category-matched 5-shot MMLU-Pro prompting from the validation split to align the packaged run more closely with the paper's stated Open LLM Leaderboard setup.
