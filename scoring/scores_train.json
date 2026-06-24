@@ -10,36 +10,36 @@
       "results": {
         "qwen25_15b_it": {
           "accuracy": 30.59664284527173,
-          "brier_score": 0.9600021886588558,
-          "ece": 0.32124883034181256,
+          "brier_score": 0.9600021886588559,
+          "ece": 0.3212488303418126,
           "macro_category_accuracy": 32.094948391760134,
           "worst_category_accuracy": 20.673813169984687
         },
         "qwen25_15b_linear_lambda_0p7": {
           "accuracy": 30.629882000997174,
-          "brier_score": 0.8946526779613663,
+          "brier_score": 0.8946526779613664,
           "ece": 0.23264866770541778,
-          "macro_category_accuracy": 32.20013486744975,
+          "macro_category_accuracy": 32.200134867449755,
           "worst_category_accuracy": 20.441988950276244
         },
         "qwen25_15b_linear_lambda_0p8": {
           "accuracy": 30.978893136114344,
           "brier_score": 0.9164265524050138,
           "ece": 0.2623226877246537,
-          "macro_category_accuracy": 32.5043143916936,
+          "macro_category_accuracy": 32.504314391693605,
           "worst_category_accuracy": 20.980091883614087
         },
         "qwen25_15b_linear_lambda_0p9": {
           "accuracy": 30.845936513212564,
-          "brier_score": 0.9440038326600535,
-          "ece": 0.2987975204714779,
+          "brier_score": 0.9440038326600536,
+          "ece": 0.298797520471478,
           "macro_category_accuracy": 32.37815414996863,
           "worst_category_accuracy": 20.82695252679939
         },
         "qwen25_15b_pt": {
           "accuracy": 28.170184477314276,
           "brier_score": 0.825349104152733,
-          "ece": 0.08269762620594556,
+          "ece": 0.08269762620594559,
           "macro_category_accuracy": 29.598782226639212,
           "worst_category_accuracy": 16.758747697974215
         }

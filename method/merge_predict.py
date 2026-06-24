@@ -65,6 +65,14 @@ def probabilities_from_logprobs(logprobs: list[float]) -> list[float]:
     return [v / total for v in exp_values]
 
 
+def method_name_for_lambda(merge_method: str, lam: float) -> str:
+    if lam == 0.0:
+        return "qwen25_15b_pt"
+    if lam == 1.0:
+        return "qwen25_15b_it"
+    return f"qwen25_15b_{merge_method}_lambda_{lam:.1f}".replace(".", "p")
+
+
 def tensor_slerp(a: torch.Tensor, b: torch.Tensor, lam: float) -> torch.Tensor:
     if not torch.is_floating_point(a):
         return b.clone() if lam >= 0.5 else a.clone()
@@ -249,7 +257,13 @@ def main() -> None:
         "dataset": str(dataset),
         "base_model": str(base_model),
         "instruct_model": str(instruct_model),
-        "prediction_files": [str(path) for path in paths],
+        "prediction_files": [
+            {
+                "path": str(path),
+                "method": method_name_for_lambda(args.merge_method, lam),
+            }
+            for path, lam in zip(paths, lambdas)
+        ],
     }
     manifest_path = Path(args.output_dir) / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

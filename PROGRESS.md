@@ -16,6 +16,8 @@
 - Job `3046bd33-d88` completed the expanded full-split frontier for λ=0.8 and λ=0.9 and validated the combined scores.
 - Continuation audit on 2026-06-24 verified that the implementation is a real PT/IT model interpolation pipeline rather than a surrogate, that `eval/` scores saved artifacts without importing `method/`, and that `scripts/evaluate.sh` can regenerate the full-split scores from the saved manifests.
 - `scripts/evaluate.sh` now defaults to the packaged full reproduction manifest when present and falls back to the existing full-run manifests, so standalone evaluation no longer silently targets the earlier smoke run.
+- The main evaluator now verifies prediction artifacts against the dataset named in each manifest and supports explicit manifest-provided method names, so future methods are not required to use the paper reproduction's lambda row schema.
+- `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` now include the full declared metric set: accuracy, ECE, Brier score, macro category accuracy, and worst category accuracy.
 
 ## Results
 
@@ -33,11 +35,11 @@ Core-claim reproduced scores on 3000 MMLU-Pro examples:
 
 Final reproduced scores on the full 12,032-example MMLU-Pro test split:
 
-- Qwen2.5-1.5B pretrained: accuracy 27.36, ECE 0.088.
-- Qwen2.5-1.5B instruction-tuned: accuracy 29.34, ECE 0.329.
-- Linear interpolation lambda 0.7: accuracy 29.42, ECE 0.240.
-- Linear interpolation lambda 0.8: accuracy 29.76, ECE 0.269.
-- Linear interpolation lambda 0.9: accuracy 29.54, ECE 0.307.
+- Qwen2.5-1.5B pretrained: accuracy 27.36, ECE 0.088, Brier 0.830, macro category accuracy 28.96, worst category accuracy 17.76.
+- Qwen2.5-1.5B instruction-tuned: accuracy 29.34, ECE 0.329, Brier 0.969, macro category accuracy 30.93, worst category accuracy 19.91.
+- Linear interpolation lambda 0.7: accuracy 29.42, ECE 0.240, Brier 0.902, macro category accuracy 31.05, worst category accuracy 20.23.
+- Linear interpolation lambda 0.8: accuracy 29.76, ECE 0.269, Brier 0.924, macro category accuracy 31.36, worst category accuracy 20.36.
+- Linear interpolation lambda 0.9: accuracy 29.54, ECE 0.307, Brier 0.953, macro category accuracy 31.13, worst category accuracy 20.06.
 
 The merged models match the paper's qualitative core result: intermediate checkpoints improve accuracy over the instruction-tuned parent while recovering calibration quality. Lambda 0.7 gives the strongest calibration recovery among the reproduced intermediate points, while lambda 0.8 gives the highest reproduced accuracy.
 
@@ -62,6 +64,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 - `scripts/reproduce.sh` previously delegated to the incremental frontier run and could depend on pre-existing endpoint artifacts. It now regenerates the full linear scoring frontier from scratch once data and model downloads are present.
 - `scripts/run.sh` now calls `scripts/reproduce.sh`, so the compute-node entry point also regenerates the full scored frontier instead of depending on ignored checkpoint artifacts.
 - `scripts/evaluate.sh` previously defaulted to the early partial manifest. The continuation audit fixed the default path logic and verified no-argument evaluation against the full-split artifacts.
+- `eval/score_predictions.py` previously inferred method names from Qwen-specific lambda fields. It now accepts `method`, `method_name`, or `name` in manifest entries or prediction rows, while retaining the old lambda fallback for existing artifacts.
 
 ## Deviations from Paper
 
