@@ -58,6 +58,7 @@ Reference values from the paper for `qwen25_15b_mmlu_pro_linear`:
 - Job `8f567f3f-cce` generated the lambda 0 endpoint predictions, then failed during the lambda 0.7 merge because the checkpoints use tied embeddings and do not store a separate `lm_head.weight`; `method/merge_predict.py` now resolves that key to `model.embed_tokens.weight` when `tie_word_embeddings` is true.
 - The 20-example smoke run does not show the paper's reported calibration recovery; this is expected to be noisy and is not used for `core_claim`.
 - `scripts/reproduce.sh` previously delegated to the incremental frontier run and could depend on pre-existing endpoint artifacts. It now regenerates the full linear scoring frontier from scratch once data and model downloads are present.
+- `scripts/run.sh` now calls `scripts/reproduce.sh`, so the compute-node entry point also regenerates the full scored frontier instead of depending on ignored checkpoint artifacts.
 
 ## Deviations from Paper
 
