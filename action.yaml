@@ -1,4 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-notes: "Hash train/test split over MMLU-Pro saved predictions; 25 train metrics, 25 test metrics; test accuracy averages 2.32 points below train, ECE/Brier slightly worse on test; no nulls, saturation, or method-key mismatch."
+milestone: core_claim_plus
+notes: "Regenerate the full Qwen2.5-1.5B MMLU-Pro linear frontier end-to-end via scripts/reproduce.sh; existing full-run scores support the core claim."

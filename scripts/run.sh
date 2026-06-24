@@ -1,9 +1,9 @@
 #!/bin/bash
-# Compute-node entry point for split scoring of saved final predictions.
+# Compute-node entry point for the packaged reproduction. This regenerates the
+# full scored Qwen2.5-1.5B MMLU-Pro linear frontier from local downloads.
 
 set -euo pipefail
 
 cd /home/user
 
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash scripts/reproduce.sh
