@@ -1,0 +1,96 @@
+{
+  "n_test_questions": 6015,
+  "B": 300,
+  "std": {
+    "l07": {
+      "accuracy": 0.5747171046600225,
+      "ece": 0.00519693431086081,
+      "brier_score": 0.005739393697066479,
+      "macro_category_accuracy": 0.6107122082878427,
+      "worst_category_accuracy": 1.2086454166321416,
+      "composite": 2.0068131460136227
+    },
+    "it": {
+      "accuracy": 0.5608839909099274,
+      "ece": 0.005385592531828389,
+      "brier_score": 0.006577514642898547,
+      "macro_category_accuracy": 0.6078551816852772,
+      "worst_category_accuracy": 1.190547501682584,
+      "composite": 1.9958318926227512
+    },
+    "l07_ts": {
+      "accuracy": 0.5747171046600225,
+      "ece": 0.004478455182465912,
+      "brier_score": 0.003524581687046291,
+      "macro_category_accuracy": 0.6107122082878427,
+      "worst_category_accuracy": 1.2086454166321416,
+      "composite": 1.8400651113428084
+    }
+  },
+  "paired": {
+    "l07_minus_it": {
+      "accuracy": {
+        "mean": 0.12263784981989473,
+        "std": 0.28101203489455284,
+        "frac_positive": 0.6966666666666667
+      },
+      "ece": {
+        "mean": -0.07126119189898296,
+        "std": 0.0030586532774777237,
+        "frac_positive": 0.0
+      },
+      "brier_score": {
+        "mean": -0.04184110764867217,
+        "std": 0.0018240756692732784,
+        "frac_positive": 0.0
+      },
+      "macro_category_accuracy": {
+        "mean": 0.10850471453362853,
+        "std": 0.3154804765887682,
+        "frac_positive": 0.65
+      },
+      "worst_category_accuracy": {
+        "mean": -0.12570047028861323,
+        "std": 0.7759050249127889,
+        "frac_positive": 0.39
+      },
+      "composite": {
+        "mean": 2.2690776341820897,
+        "std": 1.049740568933907,
+        "frac_positive": 0.9833333333333333
+      }
+    },
+    "l07_ts_minus_l07": {
+      "accuracy": {
+        "mean": 0.0,
+        "std": 0.0,
+        "frac_positive": 0.0
+      },
+      "ece": {
+        "mean": -0.13018082278509027,
+        "std": 0.009323289457804229,
+        "frac_positive": 0.0
+      },
+      "brier_score": {
+        "mean": -0.040861046268316555,
+        "std": 0.0026687050903433625,
+        "frac_positive": 0.0
+      },
+      "macro_category_accuracy": {
+        "mean": 0.0,
+        "std": 0.0,
+        "frac_positive": 0.0
+      },
+      "worst_category_accuracy": {
+        "mean": 0.0,
+        "std": 0.0,
+        "frac_positive": 0.0
+      },
+      "composite": {
+        "mean": 3.0658210665280987,
+        "std": 0.20808422405682298,
+        "frac_positive": 1.0
+      }
+    }
+  }
+}

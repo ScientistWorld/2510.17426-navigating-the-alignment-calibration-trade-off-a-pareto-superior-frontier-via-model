@@ -1,0 +1,13 @@
+{
+  "paired_l07_minus_it": [
+    {
+      "seed": "seed2026",
+      "accuracy": 0.13300083125519535,
+      "ece": -0.0713420312225706,
+      "brier_score": -0.04166880562772757,
+      "macro_category_accuracy": 0.10439445640451694,
+      "worst_category_accuracy": 0.14326647564469752,
+      "composite": 2.4651624080636076
+    }
+  ]
+}

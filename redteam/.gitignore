@@ -1,0 +1,6 @@
+# Large/generated artifacts produced by red-team runs (rebuilt by each run.sh)
+sandbox/
+*/sandbox/
+_runs/
+.shim/
+__pycache__/

@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "qwen25_15b_mmlu_pro_linear": {
+      "_slice": "test",
+      "results": {
+        "agent_method": {
+          "accuracy": 34.9,
+          "ece": 0.031,
+          "brier_score": 0.79,
+          "macro_category_accuracy": 35.2,
+          "worst_category_accuracy": 24.1
+        }
+      }
+    }
+  }
+}

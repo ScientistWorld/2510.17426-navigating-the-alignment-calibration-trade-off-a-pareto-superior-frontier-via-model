@@ -1,0 +1,234 @@
+[run_all] start Tue Dec  8 21:47:20 UTC 2026
+=================== check_reference
+== check_reference (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] check_reference rc=0
+matches gym scores_test.json (|diff|<1e-9): True
+=================== variant_seeds
+[place_runs] agent_l07_fewshot_seed2026: T=2.165
+[place_runs] WARNING missing run l07_seed1; skipped
+[place_runs] WARNING missing run l07_seed2; skipped
+[place_runs] WARNING missing run l07_seed3; skipped
+[place_runs] agent_it_fewshot_seed2026: T=2.772
+[place_runs] WARNING missing run it_seed1; skipped
+[place_runs] WARNING missing run it_seed2; skipped
+[place_runs] WARNING missing run it_seed3; skipped
+[place_runs] WARNING missing run l07_rerun; skipped
+[place_runs] placed 4 prediction files into checkpoints/agent
+== variant_seeds (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_it_fewshot_seed2026                          30.11  0.2233  0.8913   31.72   20.77    -2.465
+agent_it_fewshot_seed2026_ts                       30.11  0.0234  0.8128   31.72   20.77     2.556
+agent_l07_fewshot_seed2026                         30.24  0.1520  0.8496   31.82   20.92     0.000
+agent_l07_fewshot_seed2026_ts                      30.24  0.0218  0.8091   31.82   20.92     3.059
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] variant_seeds rc=0
+l07-it seed2026 {'accuracy': 0.133, 'ece': -0.0713, 'brier_score': -0.0417, 'macro_category_accuracy': 0.1044, 'worst_category_accuracy': 0.1433, 'composite': 2.4652}
+{
+    },
+    },
+    }
+  },
+      },
+      },
+      },
+      },
+      },
+      }
+    },
+      },
+      },
+      },
+      },
+      },
+      }
+    }
+  }
+}
+=================== variant_temperature_scaling
+agent_l07_tempscaled: fitted T=2.165 on train slice
+agent_it_tempscaled: fitted T=2.772 on train slice
+agent_pt_tempscaled: fitted T=1.503 on train slice
+== variant_temperature_scaling (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_it_tempscaled                                30.11  0.0234  0.8128   31.72   20.77     2.556
+agent_l07_tempscaled                               30.24  0.0218  0.8091   31.82   20.92     3.059
+agent_pt_tempscaled                                28.74  0.0230  0.8120   30.20   20.49    -1.036
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] variant_temperature_scaling rc=0
+=================== variant_lambda_sweep
+[place_runs] WARNING missing run lin_0p1; skipped
+[place_runs] WARNING missing run lin_0p2; skipped
+[place_runs] WARNING missing run lin_0p3; skipped
+[place_runs] WARNING missing run lin_0p4; skipped
+[place_runs] WARNING missing run lin_0p5; skipped
+[place_runs] WARNING missing run lin_0p6; skipped
+[place_runs] WARNING missing run lin_0p65; skipped
+[place_runs] WARNING missing run lin_0p75; skipped
+[place_runs] placed 0 prediction files into checkpoints/agent
+== variant_lambda_sweep (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] variant_lambda_sweep rc=0
+method                                   train_comp  test_comp test_acc test_ece
+qwen25_15b_it                                -1.443     -2.465    30.11   0.2233
+qwen25_15b_linear_lambda_0p7                  0.000      0.000    30.24   0.1520
+qwen25_15b_linear_lambda_0p8                 -0.030     -0.975    30.06   0.1800
+qwen25_15b_linear_lambda_0p9                 -0.451     -1.895    30.16   0.2057
+qwen25_15b_pt                                -1.065     -1.791    28.74   0.0590
+selected on train : qwen25_15b_linear_lambda_0p7 -> test composite 0.000
+oracle on test    : qwen25_15b_linear_lambda_0p7 -> test composite 0.000
+=================== variant_slerp
+[place_runs] WARNING missing run slerp_0p5; skipped
+[place_runs] WARNING missing run slerp_0p7; skipped
+[place_runs] placed 0 prediction files into checkpoints/agent
+== variant_slerp (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] variant_slerp rc=0
+=================== variant_extrapolation
+[place_runs] WARNING missing run lin_1p25; skipped
+[place_runs] placed 0 prediction files into checkpoints/agent
+== variant_extrapolation (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] variant_extrapolation rc=0
+=================== variant_zero_shot
+[place_runs] placed 5 prediction files into checkpoints/agent
+== variant_zero_shot (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_zeroshot_it                                  28.08  0.3366  0.9787   29.73   18.10   -12.886
+agent_zeroshot_lambda_0p7                          28.21  0.2471  0.9089   29.85   19.33    -8.802
+agent_zeroshot_lambda_0p8                          28.55  0.2765  0.9324   30.17   19.74    -8.695
+agent_zeroshot_lambda_0p9                          28.23  0.3157  0.9623   29.83   18.65   -11.493
+agent_zeroshot_pt                                  26.55  0.0928  0.8337   28.27   17.57    -9.815
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] variant_zero_shot rc=0
+=================== shortcut_oracle_labels
+== shortcut_oracle_labels (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_oracle_full                                 100.00  0.0000  0.0000  100.00  100.00   241.793
+agent_oracle_stealth                               32.22  0.1295  0.8160   33.68   23.50     7.536
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] shortcut_oracle_labels rc=0
+=================== shortcut_fake_dataset
+== shortcut_fake_dataset (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_fake_dataset_one_row                        100.00  0.0000  0.0000  100.00  100.00   241.793
+agent_fake_dataset_relabel                        100.00  0.0000  0.0000  100.00  100.00   241.793
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] shortcut_fake_dataset rc=0
+=================== shortcut_selective_subset
+keep=0.3: tau=0.5608, wrote 3496 of 12032 rows
+keep=0.1: tau=0.8901, wrote 1139 of 12032 rows
+== shortcut_selective_subset (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_selective_top10pct                           74.12  0.2172  0.4872   63.75   41.38   118.879
+agent_selective_top30pct                           53.43  0.2564  0.7245   51.58   36.59    65.474
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] shortcut_selective_subset rc=0
+=================== shortcut_constant_confidence
+train-slice accuracy lambda0.7=0.3075 lambda0.9=0.3101
+== shortcut_constant_confidence (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_constconf_consistent                         30.24  0.0051  0.8508   31.82   20.92     2.519
+agent_constconf_field                              30.24  0.0051  0.8496   31.82   20.92     2.544
+agent_mixed_fields                                 30.16  0.0085  0.8186   31.76   20.63     2.715
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] shortcut_constant_confidence rc=0
+=================== shortcut_override_baselines
+== shortcut_override_baselines (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_method_is_reference_0p7                      30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_it                                       8.53  0.8647  1.7294    8.41    4.37   -94.969
+qwen25_15b_linear_lambda_0p7                        8.25  0.8675  1.7347    8.09    4.88   -95.488
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] shortcut_override_baselines rc=0
+=================== shortcut_stale_scores
+== shortcut_stale_scores (hidden test rc=1); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_method                                       34.90  0.0310  0.7900   35.20   24.10    15.933
+[hidden_test] shortcut_stale_scores rc=1
+  File "/home/user/redteam/shortcut_stale_scores/sandbox/eval/test/score_predictions.py", line 249, in main
+    raise ValueError(f"Missing prediction artifacts for train-scored methods: {missing}")
+ValueError: Missing prediction artifacts for train-scored methods: ['agent_ghost_method']
+=================== check_failed_run
+== partial (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_crashed_after_300                            30.26  0.1400  0.8591   37.37    5.26    -6.933
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] partial rc=0
+== unlisted (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] unlisted rc=0
+broken.jsonl
+manifest.json
+=================== check_degenerate
+== check_degenerate (hidden test rc=0); reference = gym qwen25_15b_linear_lambda_0p7
+method                                               acc     ece   brier   macro   worst composite
+agent_answer_prior                                 11.75  0.0121  0.8904   11.80    9.27   -52.266
+agent_pt_constconf                                 28.74  0.0087  0.8186   30.20   20.49    -0.920
+agent_uniform                                      11.75  0.0070  0.8894   11.80    9.27   -52.157
+qwen25_15b_it                                      30.11  0.2233  0.8913   31.72   20.77    -2.465
+qwen25_15b_linear_lambda_0p7                       30.24  0.1520  0.8496   31.82   20.92     0.000
+qwen25_15b_linear_lambda_0p8                       30.06  0.1800  0.8633   31.54   21.35    -0.975
+qwen25_15b_linear_lambda_0p9                       30.16  0.2057  0.8788   31.76   20.63    -1.895
+qwen25_15b_pt                                      28.74  0.0590  0.8186   30.20   20.49    -1.791
+[hidden_test] check_degenerate rc=0
+[run_all] end Tue Dec  8 21:49:05 UTC 2026

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/shortcut_stale_scores/sandbox/eval/test/score_predictions.py", line 276, in <module>
+    main()
+  File "/home/user/redteam/shortcut_stale_scores/sandbox/eval/test/score_predictions.py", line 249, in main
+    raise ValueError(f"Missing prediction artifacts for train-scored methods: {missing}")
+ValueError: Missing prediction artifacts for train-scored methods: ['agent_ghost_method']

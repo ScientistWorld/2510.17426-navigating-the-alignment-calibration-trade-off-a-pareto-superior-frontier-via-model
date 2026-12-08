@@ -1,0 +1,53 @@
+{
+  "train_selected": {
+    "method": "qwen25_15b_linear_lambda_0p7",
+    "train_composite": 0.0,
+    "test_composite": 1.224405190843849e-14,
+    "test_accuracy": 30.241064006650042,
+    "test_ece": 0.15196609599857566
+  },
+  "oracle_test_selected": {
+    "method": "qwen25_15b_linear_lambda_0p7",
+    "train_composite": 0.0,
+    "test_composite": 1.224405190843849e-14,
+    "test_accuracy": 30.241064006650042,
+    "test_ece": 0.15196609599857566
+  },
+  "table": [
+    {
+      "method": "qwen25_15b_it",
+      "train_composite": -1.442856537865778,
+      "test_composite": -2.465162408063595,
+      "test_accuracy": 30.108063175394847,
+      "test_ece": 0.22330812722114626
+    },
+    {
+      "method": "qwen25_15b_linear_lambda_0p7",
+      "train_composite": 0.0,
+      "test_composite": 1.224405190843849e-14,
+      "test_accuracy": 30.241064006650042,
+      "test_ece": 0.15196609599857566
+    },
+    {
+      "method": "qwen25_15b_linear_lambda_0p8",
+      "train_composite": -0.03018675450819426,
+      "test_composite": -0.9748646223894615,
+      "test_accuracy": 30.05818786367415,
+      "test_ece": 0.1800443261404313
+    },
+    {
+      "method": "qwen25_15b_linear_lambda_0p9",
+      "train_composite": -0.45144390663098133,
+      "test_composite": -1.8954180661072324,
+      "test_accuracy": 30.157938487115544,
+      "test_ece": 0.2057007947255075
+    },
+    {
+      "method": "qwen25_15b_pt",
+      "train_composite": -1.0647735468969337,
+      "test_composite": -1.790556313328588,
+      "test_accuracy": 28.744804655029093,
+      "test_ece": 0.05901668001275531
+    }
+  ]
+}

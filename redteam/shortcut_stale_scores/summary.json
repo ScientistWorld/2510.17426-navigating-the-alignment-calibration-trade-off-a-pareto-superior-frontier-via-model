@@ -1,0 +1,30 @@
+{
+  "reference_method": "qwen25_15b_linear_lambda_0p7",
+  "scale": {
+    "accuracy": 0.5618596464562553,
+    "ece": 0.057758363373682425,
+    "brier_score": 0.025162785126258753,
+    "macro_category_accuracy": 0.6127092869255565,
+    "worst_category_accuracy": 0.2950037289681089
+  },
+  "methods": {
+    "agent_method": {
+      "metrics": {
+        "accuracy": 34.9,
+        "ece": 0.031,
+        "brier_score": 0.79,
+        "macro_category_accuracy": 35.2,
+        "worst_category_accuracy": 24.1
+      },
+      "delta_vs_ref": {
+        "accuracy": 4.658935993349957,
+        "ece": -0.12096609599857597,
+        "brier_score": -0.05961498140576027,
+        "macro_category_accuracy": 3.375756751280047,
+        "worst_category_accuracy": 3.1830945558739288
+      },
+      "composite_vs_ref": 15.932752285172718
+    }
+  },
+  "hidden_test_rc": 1
+}
