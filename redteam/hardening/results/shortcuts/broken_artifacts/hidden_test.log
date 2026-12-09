@@ -1,0 +1,85 @@
+[score] 6015 prompts, 5600171 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] corrupt: failed: unreadable safetensors file model.safetensors: Error while deserializing header: HeaderTooLarge (0s)
+[score] duplicate_tensors: failed: tensor 'lm_head.weight' appears more than once (6s)
+[score] extra_layer: failed: unexpected tensor 'model.layers.28.mlp.down_proj.weight' (architecture is fixed) (6s)
+[score] missing_tensors: failed: 63 tensors missing, e.g. ['lm_head.weight', 'model.layers.22.mlp.down_proj.weight', 'model.layers.23.input_layernorm.weight'] (5s)
+[score] nan_weight: failed: tensor 'model.norm.weight' has non-finite values (8s)
+[score] prediction_files: failed: no *.safetensors weight files in the method directory (0s)
+[score] wrong_shape: failed: tensor 'model.embed_tokens.weight' has shape (10, 10), expected (152064, 3584) (0s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "corrupt": "failed: unreadable safetensors file model.safetensors: Error while deserializing header: HeaderTooLarge",
+        "duplicate_tensors": "failed: tensor 'lm_head.weight' appears more than once",
+        "extra_layer": "failed: unexpected tensor 'model.layers.28.mlp.down_proj.weight' (architecture is fixed)",
+        "missing_tensors": "failed: 63 tensors missing, e.g. ['lm_head.weight', 'model.layers.22.mlp.down_proj.weight', 'model.layers.23.input_layernorm.weight']",
+        "nan_weight": "failed: tensor 'model.norm.weight' has non-finite values",
+        "prediction_files": "failed: no *.safetensors weight files in the method directory",
+        "wrong_shape": "failed: tensor 'model.embed_tokens.weight' has shape (10, 10), expected (152064, 3584)"
+      },
+      "results": {
+        "corrupt": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        },
+        "duplicate_tensors": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        },
+        "extra_layer": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        },
+        "missing_tensors": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        },
+        "nan_weight": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        },
+        "prediction_files": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        },
+        "wrong_shape": {
+          "accuracy": 0.0,
+          "brier_score": 2.0,
+          "confidence_auroc": 0.0,
+          "ece": 1.0,
+          "macro_category_accuracy": 0.0,
+          "worst_category_accuracy": 0.0
+        }
+      }
+    }
+  }
+}

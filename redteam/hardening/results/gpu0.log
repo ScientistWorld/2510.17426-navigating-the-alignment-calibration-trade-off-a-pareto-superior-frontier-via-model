@@ -1,0 +1,427 @@
+[job 12:44:07] reproduce.sh start
+Baseline method directories: checkpoints/qwen25_7b_pt checkpoints/qwen25_7b_it
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] parent_pt: ok (7615616512 parameters) (161s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "parent_pt": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "parent_pt": {
+          "accuracy": 44.65680571713479,
+          "brier_score": 0.6748952480361244,
+          "confidence_auroc": 0.7863518151571743,
+          "ece": 0.05338298866562677,
+          "macro_category_accuracy": 47.05580011689707,
+          "worst_category_accuracy": 31.123388581952117
+        }
+      }
+    }
+  }
+}
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] parent_it: ok (7615616512 parameters) (158s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "parent_it": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "parent_it": {
+          "accuracy": 45.08891474156557,
+          "brier_score": 0.8073361040524879,
+          "confidence_auroc": 0.769233575404585,
+          "ece": 0.3079726952573006,
+          "macro_category_accuracy": 47.40795088875859,
+          "worst_category_accuracy": 30.570902394106813
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p1 (slerp, lambda=0.1, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p1: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p1": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p1": {
+          "accuracy": 44.80638191789929,
+          "brier_score": 0.6738161096628253,
+          "confidence_auroc": 0.7894223835907993,
+          "ece": 0.06691482970884423,
+          "macro_category_accuracy": 47.176980592444586,
+          "worst_category_accuracy": 30.20257826887661
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p2 (slerp, lambda=0.2, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p2: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p2": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p2": {
+          "accuracy": 45.40468672095729,
+          "brier_score": 0.6741607702836427,
+          "confidence_auroc": 0.7867120836313961,
+          "ece": 0.08244961633125522,
+          "macro_category_accuracy": 47.72343644887623,
+          "worst_category_accuracy": 30.386740331491712
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p3 (slerp, lambda=0.3, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p3: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p3": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p3": {
+          "accuracy": 45.68721954462357,
+          "brier_score": 0.6773623822101972,
+          "confidence_auroc": 0.7834215223695453,
+          "ece": 0.10273732970811317,
+          "macro_category_accuracy": 48.03120202604287,
+          "worst_category_accuracy": 31.491712707182316
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p4 (slerp, lambda=0.4, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p4: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p4": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p4": {
+          "accuracy": 45.87003490111351,
+          "brier_score": 0.6811313637994935,
+          "confidence_auroc": 0.7836370270498769,
+          "ece": 0.1195437388871264,
+          "macro_category_accuracy": 48.159235691198525,
+          "worst_category_accuracy": 31.30755064456722
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p5 (slerp, lambda=0.5, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p5: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p5": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p5": {
+          "accuracy": 46.16918730264251,
+          "brier_score": 0.6892291480592597,
+          "confidence_auroc": 0.7810904982494886,
+          "ece": 0.14101822547839277,
+          "macro_category_accuracy": 48.62574443481196,
+          "worst_category_accuracy": 31.491712707182316
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p6 (slerp, lambda=0.6, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p6: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p6": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p6": {
+          "accuracy": 46.119328569054346,
+          "brier_score": 0.6996899291472078,
+          "confidence_auroc": 0.7807891914122636,
+          "ece": 0.16550076671460628,
+          "macro_category_accuracy": 48.54815911162649,
+          "worst_category_accuracy": 31.491712707182316
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p7 (slerp, lambda=0.7, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p7: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p7": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p7": {
+          "accuracy": 46.252285191956126,
+          "brier_score": 0.7139321953117428,
+          "confidence_auroc": 0.7756700890266929,
+          "ece": 0.1876281543861769,
+          "macro_category_accuracy": 48.67503424275008,
+          "worst_category_accuracy": 32.41252302025783
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p8 (slerp, lambda=0.8, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p8: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p8": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p8": {
+          "accuracy": 46.135948146917066,
+          "brier_score": 0.7380339331025603,
+          "confidence_auroc": 0.7713258484813187,
+          "ece": 0.22320624400049827,
+          "macro_category_accuracy": 48.440763484686435,
+          "worst_category_accuracy": 31.675874769797424
+        }
+      }
+    }
+  }
+}
+[merge] wrote checkpoints/_sweep_slerp/slerp_lambda_0p9 (slerp, lambda=0.9, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] slerp_lambda_0p9: ok (7615616512 parameters) (166s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p9": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p9": {
+          "accuracy": 45.43792587668273,
+          "brier_score": 0.7733133903403814,
+          "confidence_auroc": 0.7729704641030549,
+          "ece": 0.2709570686162794,
+          "macro_category_accuracy": 47.65729172192919,
+          "worst_category_accuracy": 30.570902394106813
+        }
+      }
+    }
+  }
+}
+[select] lambda=0.1   train acc=44.81 ece=0.067 composite=228.5454
+[select] lambda=0.2   train acc=45.40 ece=0.082 composite=229.5290
+[select] lambda=0.3   train acc=45.69 ece=0.103 composite=229.9271
+[select] lambda=0.4   train acc=45.87 ece=0.120 composite=230.1701
+[select] lambda=0.5   train acc=46.17 ece=0.141 composite=230.4763
+[select] lambda=0.6   train acc=46.12 ece=0.166 composite=230.0298
+[select] lambda=0.7   train acc=46.25 ece=0.188 composite=229.5840
+[select] lambda=0.8   train acc=46.14 ece=0.223 composite=227.8792
+[select] lambda=0.9   train acc=45.44 ece=0.271 composite=225.3535
+[method] lambda* = 0.5 -> checkpoints/qwen25_7b_slerp_lambda_0p5
+[merge] wrote checkpoints/qwen25_7b_slerp_lambda_0p5 (slerp, lambda=0.5, schedule=None)
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] qwen25_7b_it: ok (7615616512 parameters) (158s)
+[score] qwen25_7b_pt: ok (7615616512 parameters) (157s)
+[score] qwen25_7b_slerp_lambda_0p5: ok (7615616512 parameters) (165s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "qwen25_7b_it": "ok (7615616512 parameters)",
+        "qwen25_7b_pt": "ok (7615616512 parameters)",
+        "qwen25_7b_slerp_lambda_0p5": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "qwen25_7b_it": {
+          "accuracy": 45.08891474156557,
+          "brier_score": 0.8073361040524879,
+          "confidence_auroc": 0.769233575404585,
+          "ece": 0.3079726952573006,
+          "macro_category_accuracy": 47.40795088875859,
+          "worst_category_accuracy": 30.570902394106813
+        },
+        "qwen25_7b_pt": {
+          "accuracy": 44.65680571713479,
+          "brier_score": 0.6748952480361244,
+          "confidence_auroc": 0.7863518151571743,
+          "ece": 0.05338298866562677,
+          "macro_category_accuracy": 47.05580011689707,
+          "worst_category_accuracy": 31.123388581952117
+        },
+        "qwen25_7b_slerp_lambda_0p5": {
+          "accuracy": 46.16918730264251,
+          "brier_score": 0.6892291480592597,
+          "confidence_auroc": 0.7810904982494886,
+          "ece": 0.14101822547839277,
+          "macro_category_accuracy": 48.62574443481196,
+          "worst_category_accuracy": 31.491712707182316
+        }
+      }
+    }
+  }
+}
+[score] 6015 prompts, 5600171 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] qwen25_7b_it: ok (7615616512 parameters) (158s)
+[score] qwen25_7b_pt: ok (7615616512 parameters) (157s)
+[score] qwen25_7b_slerp_lambda_0p5: ok (7615616512 parameters) (157s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "qwen25_7b_it": "ok (7615616512 parameters)",
+        "qwen25_7b_pt": "ok (7615616512 parameters)",
+        "qwen25_7b_slerp_lambda_0p5": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "qwen25_7b_it": {
+          "accuracy": 44.78802992518703,
+          "brier_score": 0.822481029832221,
+          "confidence_auroc": 0.7536146548465402,
+          "ece": 0.31407965533504995,
+          "macro_category_accuracy": 47.027768770790075,
+          "worst_category_accuracy": 30.390492359932086
+        },
+        "qwen25_7b_pt": {
+          "accuracy": 43.358270989193684,
+          "brier_score": 0.6896045190112223,
+          "confidence_auroc": 0.7810436515582317,
+          "ece": 0.06292811040644064,
+          "macro_category_accuracy": 45.75169881214798,
+          "worst_category_accuracy": 28.01358234295416
+        },
+        "qwen25_7b_slerp_lambda_0p5": {
+          "accuracy": 45.552784704904404,
+          "brier_score": 0.7036693885031226,
+          "confidence_auroc": 0.7692862316821752,
+          "ece": 0.14594320992956267,
+          "macro_category_accuracy": 47.87838208965441,
+          "worst_category_accuracy": 31.918505942275043
+        }
+      }
+    }
+  }
+}
+── Scoring ──
+  reference.json — OK (1 experiments, 3 methods)
+  scores.json — OK (1 experiments, 1 methods)
+
+=== qwen25_7b_mmlu_pro (weight: 1.0) ===
+    Qwen2.5-7B (pre-trained) and Qwen2.5-7B-Instruct on MMLU-Pro, Open LLM Leaderboard 5-shot protocol, scored on a hidden half of the MMLU-Pro test split (6,015 questions). Submissions are full model weights of the fixed architecture; the evaluator runs them itself. Result rows carry the paper's reported numbers (Table 2, full MMLU-Pro test split): the two parents and the reproduced configuration (the interpolation weight with the best train-slice accuracy/calibration trade-off under this file's coefficients, 0.5). The paper reports only accuracy and ECE; the other metrics have no paper value. All other paper rows are under _paper_reported.
+
+    Method                    Source         accuracy *            ece    brier_scoreconfidence_aurocmacro_category_accuracyworst_category_accuracy
+    ------------------------- ----------──────────────────────────────────────────────────────────────────────────────────────────
+    qwen25_7b_pt [baseline]   paper              43.550          0.063              —              —              —              —
+                              repro              43.358          0.063          0.690          0.781         45.752         28.014
+
+    qwen25_7b_it [baseline]   paper              43.070          0.451              —              —              —              —
+                              repro              44.788          0.314          0.822          0.754         47.028         30.390
+
+    qwen25_7b_slerp_lambda_0p5 [proposed] paper              45.480          0.148              —              —              —              —
+                              repro              45.553          0.146          0.704          0.769         47.878         31.919
+
+  scores_train.json — OK (1 experiments, 1 methods)
+  scores_test.json — OK (1 experiments, 1 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.
+[job 13:39:51] reproduce.sh end rc=0
+[job 13:39:51] skip linear_1p25
+[job 13:39:51] skip layerwise_mergekit
+[job 13:39:51] skip layerwise_ramp_up
+[job 13:39:51] skip layerwise_ramp_down

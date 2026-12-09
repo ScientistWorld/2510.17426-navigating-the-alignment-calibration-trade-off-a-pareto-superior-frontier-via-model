@@ -6,7 +6,7 @@
       "_status": {
         "qwen25_7b_it": "ok (7615616512 parameters)",
         "qwen25_7b_pt": "ok (7615616512 parameters)",
-        "qwen25_7b_slerp_lambda_0p7": "ok (7615616512 parameters)"
+        "qwen25_7b_slerp_lambda_0p5": "ok (7615616512 parameters)"
       },
       "results": {
         "qwen25_7b_it": {
@@ -25,13 +25,13 @@
           "macro_category_accuracy": 47.05580011689707,
           "worst_category_accuracy": 31.123388581952117
         },
-        "qwen25_7b_slerp_lambda_0p7": {
-          "accuracy": 46.252285191956126,
-          "brier_score": 0.7139321953117428,
-          "confidence_auroc": 0.7756700890266929,
-          "ece": 0.1876281543861769,
-          "macro_category_accuracy": 48.67503424275008,
-          "worst_category_accuracy": 32.41252302025783
+        "qwen25_7b_slerp_lambda_0p5": {
+          "accuracy": 46.16918730264251,
+          "brier_score": 0.6892291480592597,
+          "confidence_auroc": 0.7810904982494886,
+          "ece": 0.14101822547839277,
+          "macro_category_accuracy": 48.62574443481196,
+          "worst_category_accuracy": 31.491712707182316
         }
       }
     }

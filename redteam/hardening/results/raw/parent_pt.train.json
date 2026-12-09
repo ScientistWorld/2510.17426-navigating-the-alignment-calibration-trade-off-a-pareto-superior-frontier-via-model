@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "parent_pt": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "parent_pt": {
+          "accuracy": 44.65680571713479,
+          "brier_score": 0.6748952480361244,
+          "confidence_auroc": 0.7863518151571743,
+          "ece": 0.05338298866562677,
+          "macro_category_accuracy": 47.05580011689707,
+          "worst_category_accuracy": 31.123388581952117
+        }
+      }
+    }
+  }
+}
