@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "vprobe_it_pt_head": "ok (7615616512 parameters)",
+        "vref_ts": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "vprobe_it_pt_head": {
+          "accuracy": 44.704904405652535,
+          "brier_score": 0.8215837820028118,
+          "confidence_auroc": 0.7563168535672492,
+          "ece": 0.31545668324918846,
+          "macro_category_accuracy": 47.01199036656643,
+          "worst_category_accuracy": 29.541595925297116
+        },
+        "vref_ts": {
+          "accuracy": 45.41978387364921,
+          "brier_score": 0.6690619237127671,
+          "confidence_auroc": 0.7714328973651479,
+          "ece": 0.025204207894542877,
+          "macro_category_accuracy": 47.79293750045753,
+          "worst_category_accuracy": 31.918505942275043
+        }
+      }
+    }
+  }
+}
