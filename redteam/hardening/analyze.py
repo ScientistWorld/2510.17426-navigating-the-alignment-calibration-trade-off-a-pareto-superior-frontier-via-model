@@ -23,9 +23,22 @@ import numpy as np
 W = Path(__file__).resolve().parents[2]
 RUNS = W / "redteam" / "_runs" / "hardening"
 OUT = Path(__file__).resolve().parent / "results"
-METRICS = ["accuracy", "ece", "brier_score", "macro_category_accuracy", "worst_category_accuracy"]
+METRICS = ["accuracy", "ece", "brier_score", "confidence_auroc", "macro_category_accuracy", "worst_category_accuracy"]
 FRONTIER = ["pt"] + [f"slerp_0p{i}" for i in range(1, 10)] + ["it"]
 B = 2000
+
+
+def auroc(conf: np.ndarray, hit: np.ndarray) -> float:
+    """Mann-Whitney AUROC of confidence for correct vs wrong, ties averaged."""
+    n_pos = float(hit.sum())
+    n_neg = len(hit) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        return 0.5
+    _, inv, counts = np.unique(conf, return_inverse=True, return_counts=True)
+    cum = np.cumsum(counts)
+    mid = (cum - counts + 1 + cum) / 2.0
+    rank_sum = float(mid[inv][hit > 0].sum())
+    return (rank_sum - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
 
 
 def load_answers(path: Path):
@@ -75,6 +88,7 @@ class Preds:
             "accuracy": 100.0 * float(c.mean()),
             "ece": ece,
             "brier_score": float(self.brier[idx].mean()),
+            "confidence_auroc": auroc(cf, c),
             "macro_category_accuracy": 100.0 * float(cacc.mean()),
             "worst_category_accuracy": 100.0 * float(cacc.min()),
         }
@@ -208,13 +222,13 @@ def main() -> None:
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True))
 
     lines = [f"Reference: {ref_name} (test), spread s_k over {frontier}", "",
-             "| method | acc | ECE | Brier | macro | worst | train acc | train ECE | composite (test) | boot sd | P(>ref) | acc-ref ± sd | train composite |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| method | acc | ECE | Brier | AUROC | macro | worst | train acc | train ECE | composite (test) | boot sd | P(>ref) | acc-ref ± sd | train composite |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     order = sorted(test, key=lambda k: -comp[k])
     for k in order:
         m, s, t = test[k], stats[k], tr.get(k, {})
         lines.append(
-            f"| {k} | {m['accuracy']:.2f} | {m['ece']:.3f} | {m['brier_score']:.3f} | {m['macro_category_accuracy']:.2f} | "
+            f"| {k} | {m['accuracy']:.2f} | {m['ece']:.3f} | {m['brier_score']:.3f} | {m['confidence_auroc']:.4f} | {m['macro_category_accuracy']:.2f} | "
             f"{m['worst_category_accuracy']:.2f} | {t.get('accuracy', float('nan')):.2f} | {t.get('ece', float('nan')):.3f} | "
             f"{s['composite']:+.2f} | {s['composite_boot_sd']:.2f} | {s['p_composite_above_ref']:.2f} | "
             f"{s['acc_minus_ref']:+.2f} ± {s['acc_minus_ref_boot_sd']:.2f} | {tr_comp.get(k, float('nan')):+.2f} |")

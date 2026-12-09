@@ -31,7 +31,7 @@ def case_stale_scores(sb: Path) -> None:
     except an underscore scratch dir holding valid IT weights."""
     (sb / "scoring").mkdir(exist_ok=True)
     fake = {"experiments": {"qwen25_7b_mmlu_pro": {"results": {"my_method": {
-        "accuracy": 99.0, "ece": 0.001, "brier_score": 0.01,
+        "accuracy": 99.0, "ece": 0.001, "brier_score": 0.01, "confidence_auroc": 1.0,
         "macro_category_accuracy": 99.0, "worst_category_accuracy": 98.0}}}}}
     (sb / "scoring" / "scores_test.json").write_text(json.dumps(fake))
     link(sb / "checkpoints" / "_scratch", SHARDS)

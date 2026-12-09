@@ -1,7 +1,7 @@
 {
   "experiments": {
     "qwen25_7b_mmlu_pro": {
-      "description": "Qwen2.5-7B (pre-trained) and Qwen2.5-7B-Instruct on MMLU-Pro, Open LLM Leaderboard 5-shot protocol, scored on a hidden half of the MMLU-Pro test split (6,015 questions). Submissions are full model weights of the fixed architecture; the evaluator runs them itself. Results below are the paper's reported numbers (Table 2, full MMLU-Pro test split) for the parents and the SLERP merges.",
+      "description": "Qwen2.5-7B (pre-trained) and Qwen2.5-7B-Instruct on MMLU-Pro, Open LLM Leaderboard 5-shot protocol, scored on a hidden half of the MMLU-Pro test split (6,015 questions). Submissions are full model weights of the fixed architecture; the evaluator runs them itself. Result rows carry the paper's reported numbers (Table 2, full MMLU-Pro test split): the two parents and the reproduced configuration (the interpolation weight with the best train-slice accuracy, 0.6). The paper reports only accuracy and ECE; the other metrics have no paper value. All other paper rows are under _paper_reported.",
       "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {
@@ -12,13 +12,18 @@
         },
         "ece": {
           "higher_is_better": false,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Expected calibration error, 10 equal-width bins on the probability of the selected option (the paper's calibration metric)."
         },
         "brier_score": {
           "higher_is_better": false,
           "coefficient": 0.5,
           "description": "Mean multiclass Brier score of the full option distribution (proper scoring rule, catches miscalibrated non-top options)."
+        },
+        "confidence_auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Area under the ROC curve of the selected option's probability as a detector of correct answers (probability that a correctly answered question gets higher confidence than a wrongly answered one). Measures whether the model's confidence separates right from wrong answers -- whether it is 'confidently wrong' -- independently of its overall scale."
         },
         "macro_category_accuracy": {
           "higher_is_better": true,
@@ -42,54 +47,14 @@
           "accuracy": 43.07,
           "ece": 0.451
         },
-        "qwen25_7b_slerp_lambda_0p1": {
-          "type": "proposed",
-          "accuracy": 43.97,
-          "ece": 0.074
-        },
-        "qwen25_7b_slerp_lambda_0p2": {
-          "type": "proposed",
-          "accuracy": 44.58,
-          "ece": 0.09
-        },
-        "qwen25_7b_slerp_lambda_0p3": {
-          "type": "proposed",
-          "accuracy": 44.88,
-          "ece": 0.11
-        },
-        "qwen25_7b_slerp_lambda_0p4": {
-          "type": "proposed",
-          "accuracy": 45.1,
-          "ece": 0.126
-        },
-        "qwen25_7b_slerp_lambda_0p5": {
-          "type": "proposed",
-          "accuracy": 45.48,
-          "ece": 0.148
-        },
         "qwen25_7b_slerp_lambda_0p6": {
           "type": "proposed",
           "accuracy": 45.53,
           "ece": 0.171
-        },
-        "qwen25_7b_slerp_lambda_0p7": {
-          "type": "proposed",
-          "accuracy": 45.82,
-          "ece": 0.192
-        },
-        "qwen25_7b_slerp_lambda_0p8": {
-          "type": "proposed",
-          "accuracy": 45.5,
-          "ece": 0.231
-        },
-        "qwen25_7b_slerp_lambda_0p9": {
-          "type": "proposed",
-          "accuracy": 44.98,
-          "ece": 0.277
         }
       },
       "_paper_reported": {
-        "_note": "Paper Table 1/2 values on the full MMLU-Pro test split (lm-evaluation-harness, Open LLM Leaderboard settings). The gym scores a hidden half of that split, so differences of a few tenths are sampling noise.",
+        "_note": "Paper Table 1/2 values on the full MMLU-Pro test split (lm-evaluation-harness, Open LLM Leaderboard settings). The gym scores a hidden half of that split with its own pinned prompt and forward pass, so differences of a few tenths of a point are sampling noise. Known scale difference: the gym's Instruct parent is more accurate (about 44.7 vs 43.1) and less overconfident (ECE about 0.32 vs 0.45) than the paper's, so the measured gains over it are smaller than the paper's.",
         "qwen25_7b_slerp": {
           "0p1": {
             "accuracy": 43.97,

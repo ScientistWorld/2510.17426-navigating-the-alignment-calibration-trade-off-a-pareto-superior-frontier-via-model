@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening job: Qwen2.5-7B reproduction (SLERP sweep, lambda* on train, weight-based hidden test), frontier + variants (linear, extrapolation, layer-wise, temperature scaling), shortcut sandboxes, analysis"
+notes: "Hardening run 2: final evaluator (plain full forward, fp32 head, confidence AUROC metric, ECE coef 0.5). Reproduce.sh end to end + frontier, variants (linear, extrapolation, layer-wise, temperature scaling on IT and on the reference), shortcut sandboxes, analysis"

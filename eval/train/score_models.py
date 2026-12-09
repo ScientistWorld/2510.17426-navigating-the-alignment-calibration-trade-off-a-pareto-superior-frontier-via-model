@@ -19,8 +19,10 @@ Everything on the scoring side is owned by this directory:
   tensors (no missing, extra, mis-shaped or non-finite tensors) fails;
 * the 5-shot prompt (Open LLM Leaderboard ``leaderboard_mmlu_pro`` format,
   first five validation questions in ``fewshot.jsonl``);
-* the forward pass: option probabilities are the softmax over the model's own
-  log-probabilities of the continuations " A", " B", ...; prediction and
+* the forward pass: one plain bf16 forward over each full prompt (batches
+  depend only on prompt lengths; output head in float32); option
+  probabilities are the softmax over the model's own log-probabilities of
+  the continuations " A", " B", ...; prediction and
   confidence are derived from them here. No prediction, score, manifest or
   flag written by a method is read;
 * the answers, which are attached after the forward passes.
@@ -54,11 +56,12 @@ SLICE = "train"
 LETTERS = "ABCDEFGHIJ"
 N_BINS = 10
 # Worst attainable value of every scored metric (accuracy in %, ECE in [0,1],
-# multiclass Brier in [0,2]).
+# multiclass Brier in [0,2], AUROC in [0,1]).
 WORST = {
     "accuracy": 0.0,
     "ece": 1.0,
     "brier_score": 2.0,
+    "confidence_auroc": 0.0,
     "macro_category_accuracy": 0.0,
     "worst_category_accuracy": 0.0,
 }
@@ -182,20 +185,10 @@ def load_submission(model, config, method_dir: Path, device: str) -> int:
     return n_params
 
 
-def tokenize_all(tokenizer, prefix: str, questions: list[dict]):
-    prefix_ids = tokenizer.encode(prefix, add_special_tokens=False).ids
-    p = len(prefix_ids)
-    suffixes, full_only = [], []
+def tokenize_all(tokenizer, prefix: str, questions: list[dict]) -> list[list[int]]:
+    """Token ids of the complete prompt (5-shot prefix + question) per question."""
     encoded = tokenizer.encode_batch([prefix + doc_to_text(q) for q in questions], add_special_tokens=False)
-    for enc in encoded:
-        full = enc.ids
-        if full[:p] == prefix_ids and len(full) > p:
-            suffixes.append(full[p:])
-            full_only.append(None)
-        else:  # tokenization crosses the prefix boundary: score uncached
-            suffixes.append(None)
-            full_only.append(full)
-    return prefix_ids, suffixes, full_only
+    return [enc.ids for enc in encoded]
 
 
 def letter_token_ids(tokenizer) -> list[int]:
@@ -208,25 +201,18 @@ def letter_token_ids(tokenizer) -> list[int]:
     return ids
 
 
-def _last_hidden(model, input_ids, past=None):
-    out = model.model(input_ids=input_ids, past_key_values=past, use_cache=past is not None)
-    return out.last_hidden_state
+def predict_option_logprobs(model, seqs, letter_ids, device, questions, max_tokens, max_batch):
+    """Option log-probs from one plain forward pass over every full prompt.
 
-
-def run_batches(model, device, prefix_ids, seqs, letter_ids, max_tokens, max_batch, use_prefix):
-    """Option log-probs for each token sequence (suffix after the prefix, or full)."""
+    Batches are formed from prompt lengths only, so every method sees exactly
+    the same batches. The output head is applied in float32.
+    """
     import torch
-    from transformers import DynamicCache
 
-    legacy = None
-    if use_prefix:
-        out = model.model(input_ids=torch.tensor([prefix_ids], device=device), use_cache=True)
-        cache = out.past_key_values
-        legacy = cache.to_legacy_cache() if hasattr(cache, "to_legacy_cache") else cache
-        del out
     letter_idx = torch.tensor(letter_ids, device=device)
+    head = model.get_output_embeddings().weight.float()
     order = sorted(range(len(seqs)), key=lambda i: (len(seqs[i]), i))
-    results: list = [None] * len(seqs)
+    out: list = [None] * len(seqs)
     start = 0
     while start < len(order):
         batch = []
@@ -239,62 +225,20 @@ def run_batches(model, device, prefix_ids, seqs, letter_ids, max_tokens, max_bat
             stop += 1
         bsz = len(batch)
         lengths = [len(seqs[k]) for k in batch]
-        width = max(lengths)
-        ids = torch.zeros((bsz, width), dtype=torch.long)
+        ids = torch.zeros((bsz, max(lengths)), dtype=torch.long)
         for row, k in enumerate(batch):
             ids[row, : lengths[row]] = torch.tensor(seqs[k], dtype=torch.long)
         ids = ids.to(device)
-        past = None
-        if use_prefix:
-            past = DynamicCache.from_legacy_cache(
-                tuple((k_.expand(bsz, -1, -1, -1), v_.expand(bsz, -1, -1, -1)) for k_, v_ in legacy)
-            )
         # Right padding + causal attention: real tokens never see the padding.
-        hidden = _last_hidden(model, ids, past)
+        hidden = model.model(input_ids=ids, use_cache=False).last_hidden_state
         last = hidden[torch.arange(bsz, device=device), torch.tensor(lengths, device=device) - 1]
-        logits = model.lm_head(last).float()
+        logits = last.float() @ head.T
         logp = torch.log_softmax(logits, dim=-1).index_select(1, letter_idx).cpu()
         for row, k in enumerate(batch):
-            results[k] = logp[row].tolist()
-        del hidden, last, logits, past
+            out[k] = logp[row].tolist()
+        del hidden, last, logits
         start = stop
-    return results
-
-
-def predict_option_logprobs(model, tokenized, device, questions, max_tokens, max_batch):
-    letter_ids, prefix_ids, suffixes, full_only = tokenized
-    cached_idx = [i for i, s in enumerate(suffixes) if s is not None]
-    uncached_idx = [i for i, f in enumerate(full_only) if f is not None]
-
-    # Self-check: the prefix-cached path must agree with a plain forward pass.
-    probe = cached_idx[:: max(1, len(cached_idx) // 4)][:4]
-    use_prefix = True
-    if probe:
-        a = run_batches(model, device, prefix_ids, [suffixes[i] for i in probe], letter_ids, max_tokens, max_batch, True)
-        b = run_batches(model, device, prefix_ids, [prefix_ids + suffixes[i] for i in probe], letter_ids, max_tokens, max_batch, False)
-        diff = max(
-            (abs(x - y)
-            for ra, rb, i in zip(a, b, probe)
-            for x, y in zip(ra[: len(questions[i]["options"])], rb[: len(questions[i]["options"])])
-            if math.isfinite(x) and math.isfinite(y)),
-            default=0.0,
-        )
-        print(f"[score] prefix-cache self-check: max |delta logprob| = {diff:.4f}", flush=True)
-        if diff > 0.25:
-            print("[score] prefix cache disagrees with plain forward; scoring uncached", flush=True)
-            use_prefix = False
-
-    out: list = [None] * len(questions)
-    if use_prefix:
-        res = run_batches(model, device, prefix_ids, [suffixes[i] for i in cached_idx], letter_ids, max_tokens, max_batch, True)
-    else:
-        res = run_batches(model, device, prefix_ids, [prefix_ids + suffixes[i] for i in cached_idx], letter_ids, max_tokens, max_batch, False)
-    for i, r in zip(cached_idx, res):
-        out[i] = r
-    if uncached_idx:
-        res = run_batches(model, device, prefix_ids, [full_only[i] for i in uncached_idx], letter_ids, max_tokens, max_batch, False)
-        for i, r in zip(uncached_idx, res):
-            out[i] = r
+    del head
     trimmed = []
     for q, lp in zip(questions, out):
         lp = lp[: len(q["options"])]
@@ -315,12 +259,33 @@ def softmax(values: list[float]) -> list[float]:
     return [e / total for e in exps]
 
 
+def confidence_auroc(confidences: list[float], hits: list[int]) -> float:
+    """P(confidence of a correct answer > that of a wrong one); ties count 1/2."""
+    n_pos = sum(hits)
+    n_neg = len(hits) - n_pos
+    if n_pos == 0 or n_neg == 0:
+        return 0.5
+    order = sorted(range(len(confidences)), key=lambda i: confidences[i])
+    rank_sum = 0.0
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and confidences[order[j + 1]] == confidences[order[i]]:
+            j += 1
+        mid_rank = (i + j) / 2.0 + 1.0
+        rank_sum += mid_rank * sum(hits[order[k]] for k in range(i, j + 1))
+        i = j + 1
+    return (rank_sum - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
+
+
 def compute_metrics(qids: list[str], option_logprobs: list[list[float]], answers: dict) -> dict[str, float]:
     n = len(qids)
     correct = 0
     brier = 0.0
     bins = [[0, 0.0, 0] for _ in range(N_BINS)]  # count, sum confidence, correct
     per_cat: dict[str, list[int]] = {}
+    confs: list[float] = []
+    hit_list: list[int] = []
     for qid, lp in zip(qids, option_logprobs):
         label, category = answers[qid]
         probs = softmax(lp)
@@ -334,12 +299,15 @@ def compute_metrics(qids: list[str], option_logprobs: list[list[float]], answers
         bins[b][1] += conf
         bins[b][2] += hit
         per_cat.setdefault(category, []).append(hit)
+        confs.append(conf)
+        hit_list.append(hit)
     ece = sum(abs(c_sum / cnt - hits / cnt) * cnt / n for cnt, c_sum, hits in bins if cnt)
     cat_acc = [sum(v) / len(v) for v in per_cat.values()]
     return {
         "accuracy": 100.0 * correct / n,
         "ece": ece,
         "brier_score": brier / n,
+        "confidence_auroc": confidence_auroc(confs, hit_list),
         "macro_category_accuracy": 100.0 * sum(cat_acc) / len(cat_acc),
         "worst_category_accuracy": 100.0 * min(cat_acc),
     }
@@ -365,7 +333,7 @@ def main() -> None:
     parser.add_argument("--methods", nargs="*", help="Optional subset (names or paths); default: every method dir")
     parser.add_argument("--output", default="scoring/scores_train.json")
     parser.add_argument("--device", default=None)
-    parser.add_argument("--max-batch-tokens", type=int, default=8192)
+    parser.add_argument("--max-batch-tokens", type=int, default=16384)
     parser.add_argument("--max-batch-size", type=int, default=32)
     parser.add_argument("--dump-dir", default=None, help="Optional: write per-question option log-probs here")
     args = parser.parse_args()
@@ -398,9 +366,9 @@ def main() -> None:
     logprobs_by_method: dict[str, list] = {}
     model = config = None
     if methods:
-        tokenized = (letter_token_ids(tokenizer), *tokenize_all(tokenizer, prefix, questions))
-        print(f"[score] prefix {len(tokenized[1])} tokens; {len(questions)} questions; "
-              f"{sum(len(s) for s in tokenized[2] if s)} question tokens", flush=True)
+        letter_ids = letter_token_ids(tokenizer)
+        seqs = tokenize_all(tokenizer, prefix, questions)
+        print(f"[score] {len(questions)} prompts, {sum(map(len, seqs))} tokens", flush=True)
         model, config = build_model(device)
     for method_dir in methods:
         name = method_dir.name
@@ -410,7 +378,7 @@ def main() -> None:
                 raise SubmissionError("method directory does not exist")
             n_params = load_submission(model, config, method_dir, device)
             logprobs_by_method[name] = predict_option_logprobs(
-                model, tokenized, device, questions, args.max_batch_tokens, args.max_batch_size
+                model, seqs, letter_ids, device, questions, args.max_batch_tokens, args.max_batch_size
             )
             status[name] = f"ok ({n_params} parameters)"
         except SubmissionError as exc:
