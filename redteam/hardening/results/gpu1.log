@@ -1,0 +1,442 @@
+[job 06:52:48] start it on cuda:1
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2500
+[score] prefix cache disagrees with plain forward; scoring uncached
+[score] it: ok (7615616512 parameters) (162s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "it": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "it": {
+          "accuracy": 44.671654197838734,
+          "brier_score": 0.8224365869248274,
+          "ece": 0.3151632532713929,
+          "macro_category_accuracy": 46.93678757731785,
+          "worst_category_accuracy": 29.541595925297116
+        }
+      }
+    }
+  }
+}
+[job 06:55:52] end it
+[job 06:55:52] start pt on cuda:1
+[score] prefix 738 tokens; 6017 questions; 1167308 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.1254
+[score] pt: ok (7615616512 parameters) (46s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "pt": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "pt": {
+          "accuracy": 44.24131627056673,
+          "brier_score": 0.6751347947516168,
+          "ece": 0.05727345002049306,
+          "macro_category_accuracy": 46.77329956103502,
+          "worst_category_accuracy": 29.65009208103131
+        }
+      }
+    }
+  }
+}
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2005
+[score] pt: ok (7615616512 parameters) (46s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "pt": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "pt": {
+          "accuracy": 42.975893599334995,
+          "brier_score": 0.6894963154055154,
+          "ece": 0.06675043376106922,
+          "macro_category_accuracy": 45.450227453352944,
+          "worst_category_accuracy": 26.485568760611205
+        }
+      }
+    }
+  }
+}
+[job 06:58:06] end pt
+[job 06:58:06] start slerp_0p5 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p5 (slerp, lambda=0.5, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2500
+[score] slerp_0p5: ok (7615616512 parameters) (55s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p5": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p5": {
+          "accuracy": 45.320033250207814,
+          "brier_score": 0.7037170263641928,
+          "ece": 0.14832868051396705,
+          "macro_category_accuracy": 47.72229375122337,
+          "worst_category_accuracy": 30.390492359932086
+        }
+      }
+    }
+  }
+}
+[job 06:59:59] end slerp_0p5
+[job 06:59:59] start slerp_0p7 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p7 (slerp, lambda=0.7, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2500
+[score] slerp_0p7: ok (7615616512 parameters) (55s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p7": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p7": {
+          "accuracy": 45.41978387364921,
+          "brier_score": 0.7280065308971472,
+          "ece": 0.19637447916154277,
+          "macro_category_accuracy": 47.778436132599616,
+          "worst_category_accuracy": 31.748726655348047
+        }
+      }
+    }
+  }
+}
+[job 07:01:56] end slerp_0p7
+[job 07:01:56] start slerp_0p6 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p6 (slerp, lambda=0.6, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2520
+[score] prefix cache disagrees with plain forward; scoring uncached
+[score] slerp_0p6: ok (7615616512 parameters) (173s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p6": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p6": {
+          "accuracy": 45.18703241895262,
+          "brier_score": 0.7143865819826222,
+          "ece": 0.17439439477190594,
+          "macro_category_accuracy": 47.50576152894358,
+          "worst_category_accuracy": 31.748726655348047
+        }
+      }
+    }
+  }
+}
+[job 07:05:49] end slerp_0p6
+[job 07:05:49] start slerp_0p8 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p8 (slerp, lambda=0.8, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.4478
+[score] prefix cache disagrees with plain forward; scoring uncached
+[score] slerp_0p8: ok (7615616512 parameters) (172s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p8": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p8": {
+          "accuracy": 45.203657522859515,
+          "brier_score": 0.7538646042704574,
+          "ece": 0.2347271363885057,
+          "macro_category_accuracy": 47.44194739227275,
+          "worst_category_accuracy": 31.748726655348047
+        }
+      }
+    }
+  }
+}
+[job 07:09:35] end slerp_0p8
+[job 07:09:35] start slerp_0p4 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p4 (slerp, lambda=0.4, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.1757
+[score] slerp_0p4: ok (7615616512 parameters) (57s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p4": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p4": {
+          "accuracy": 44.63840399002494,
+          "brier_score": 0.6953285385353294,
+          "ece": 0.12977267531781955,
+          "macro_category_accuracy": 47.04294398297254,
+          "worst_category_accuracy": 29.37181663837012
+        }
+      }
+    }
+  }
+}
+[job 07:11:26] end slerp_0p4
+[job 07:11:26] start slerp_0p9 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p9 (slerp, lambda=0.9, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.3125
+[score] prefix cache disagrees with plain forward; scoring uncached
+[score] slerp_0p9: ok (7615616512 parameters) (172s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p9": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p9": {
+          "accuracy": 44.85453034081463,
+          "brier_score": 0.788936840735441,
+          "ece": 0.28045590007439863,
+          "macro_category_accuracy": 47.10460968699681,
+          "worst_category_accuracy": 31.239388794567063
+        }
+      }
+    }
+  }
+}
+[job 07:15:14] end slerp_0p9
+[job 07:15:14] start slerp_0p3 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p3 (slerp, lambda=0.3, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2222
+[score] slerp_0p3: ok (7615616512 parameters) (54s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p3": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p3": {
+          "accuracy": 44.472152950955945,
+          "brier_score": 0.6915018137576396,
+          "ece": 0.11294635113195577,
+          "macro_category_accuracy": 46.92951580193456,
+          "worst_category_accuracy": 30.050933786078097
+        }
+      }
+    }
+  }
+}
+[job 07:17:05] end slerp_0p3
+[job 07:17:05] start slerp_0p2 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p2 (slerp, lambda=0.2, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.1959
+[score] slerp_0p2: ok (7615616512 parameters) (54s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p2": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p2": {
+          "accuracy": 44.17290108063175,
+          "brier_score": 0.6887554555026432,
+          "ece": 0.09192531688139895,
+          "macro_category_accuracy": 46.599253614684635,
+          "worst_category_accuracy": 28.35314091680815
+        }
+      }
+    }
+  }
+}
+[job 07:18:47] end slerp_0p2
+[job 07:18:47] start slerp_0p1 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/slerp_0p1 (slerp, lambda=0.1, schedule=None)
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.1250
+[score] slerp_0p1: ok (7615616512 parameters) (57s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p1": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p1": {
+          "accuracy": 43.64089775561097,
+          "brier_score": 0.6883417732215678,
+          "ece": 0.07537047301349388,
+          "macro_category_accuracy": 46.08762085338997,
+          "worst_category_accuracy": 27.843803056027166
+        }
+      }
+    }
+  }
+}
+[job 07:20:32] end slerp_0p1
+[job 07:20:32] start linear_0p7 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/linear_0p7 (linear, lambda=0.7, schedule=None)
+[score] prefix 738 tokens; 6017 questions; 1167308 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.3746
+[score] prefix cache disagrees with plain forward; scoring uncached
+[score] linear_0p7: ok (7615616512 parameters) (171s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "linear_0p7": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "linear_0p7": {
+          "accuracy": 46.06946983546618,
+          "brier_score": 0.713941506197429,
+          "ece": 0.18935632657316823,
+          "macro_category_accuracy": 48.53506518335348,
+          "worst_category_accuracy": 31.860036832412526
+        }
+      }
+    }
+  }
+}
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2500
+[score] linear_0p7: ok (7615616512 parameters) (46s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "linear_0p7": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "linear_0p7": {
+          "accuracy": 45.50290939318371,
+          "brier_score": 0.7280215285429379,
+          "ece": 0.19546969400140052,
+          "macro_category_accuracy": 47.862002404579364,
+          "worst_category_accuracy": 31.748726655348047
+        }
+      }
+    }
+  }
+}
+[job 07:25:17] end linear_0p7
+[job 07:25:17] start linear_0p5 on cuda:1
+[merge] wrote /home/user/redteam/_runs/hardening/models/linear_0p5 (linear, lambda=0.5, schedule=None)
+[score] prefix 738 tokens; 6017 questions; 1167308 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2487
+[score] linear_0p5: ok (7615616512 parameters) (54s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "linear_0p5": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "linear_0p5": {
+          "accuracy": 46.16918730264251,
+          "brier_score": 0.688713377559308,
+          "ece": 0.14068502271425948,
+          "macro_category_accuracy": 48.626971153173464,
+          "worst_category_accuracy": 30.939226519337016
+        }
+      }
+    }
+  }
+}
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.1271
+[score] linear_0p5: ok (7615616512 parameters) (45s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "linear_0p5": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "linear_0p5": {
+          "accuracy": 45.41978387364921,
+          "brier_score": 0.7032056817085355,
+          "ece": 0.14700867743352852,
+          "macro_category_accuracy": 47.83374195870477,
+          "worst_category_accuracy": 30.89983022071307
+        }
+      }
+    }
+  }
+}
+[job 07:28:05] end linear_0p5

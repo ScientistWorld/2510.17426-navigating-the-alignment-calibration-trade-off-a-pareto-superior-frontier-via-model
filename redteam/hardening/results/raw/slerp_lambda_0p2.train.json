@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "slerp_lambda_0p2": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_lambda_0p2": {
+          "accuracy": 45.30496925378095,
+          "brier_score": 0.6742106141789138,
+          "ece": 0.08328102246714422,
+          "macro_category_accuracy": 47.65572970365931,
+          "worst_category_accuracy": 30.386740331491712
+        }
+      }
+    }
+  }
+}

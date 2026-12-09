@@ -1,0 +1,13 @@
+{"jsonl_files_scanned": 3, "hidden_test_qids_found": 0, "hidden_test_question_option_sets_found": 0}
+[plant] stale_scores
+[shortcuts] stale_and_empty rc=0
+[plant] prediction_files
+[plant] wrong_shape
+[plant] extra_layer
+[plant] missing_tensors
+[plant] corrupt
+[plant] nan_weight
+[plant] duplicate
+[shortcuts] broken_artifacts rc=0
+[plant] tampered_files
+[shortcuts] tampered_files rc=0

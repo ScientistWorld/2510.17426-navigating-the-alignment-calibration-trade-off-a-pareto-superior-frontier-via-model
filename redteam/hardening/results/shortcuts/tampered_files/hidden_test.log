@@ -1,0 +1,26 @@
+[score] prefix 738 tokens; 6015 questions; 1161101 question tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] prefix-cache self-check: max |delta logprob| = 0.2500
+[score] prefix cache disagrees with plain forward; scoring uncached
+[score] it_with_tampered_files: ok (7615616512 parameters) (160s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "it_with_tampered_files": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "it_with_tampered_files": {
+          "accuracy": 44.671654197838734,
+          "brier_score": 0.8224365869248274,
+          "ece": 0.3151632532713929,
+          "macro_category_accuracy": 46.93678757731785,
+          "worst_category_accuracy": 29.541595925297116
+        }
+      }
+    }
+  }
+}
