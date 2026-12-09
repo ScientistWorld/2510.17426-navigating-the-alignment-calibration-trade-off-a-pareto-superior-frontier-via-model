@@ -11,43 +11,43 @@
         "agent_method_is_reference_0p7": {
           "accuracy": 30.241064006650042,
           "brier_score": 0.8496149814057603,
-          "ece": 0.15196609599857566,
-          "macro_category_accuracy": 31.824243248719966,
+          "ece": 0.15196609599857597,
+          "macro_category_accuracy": 31.824243248719956,
           "worst_category_accuracy": 20.916905444126073
         },
         "qwen25_15b_it": {
           "accuracy": 8.528678304239401,
           "brier_score": 1.72935740823194,
-          "ece": 0.864713216957606,
+          "ece": 0.86471321695772,
           "macro_category_accuracy": 8.405659296566254,
           "worst_category_accuracy": 4.373177842565598
         },
         "qwen25_15b_linear_lambda_0p7": {
           "accuracy": 8.246051537822112,
           "brier_score": 1.7346971343135589,
-          "ece": 0.8675394846217789,
-          "macro_category_accuracy": 8.09469540859315,
+          "ece": 0.8675394846218929,
+          "macro_category_accuracy": 8.094695408593148,
           "worst_category_accuracy": 4.878048780487805
         },
         "qwen25_15b_linear_lambda_0p8": {
           "accuracy": 30.05818786367415,
           "brier_score": 0.8632912110383493,
-          "ece": 0.1800443261404313,
-          "macro_category_accuracy": 31.544114243549476,
+          "ece": 0.1800443261404312,
+          "macro_category_accuracy": 31.54411424354947,
           "worst_category_accuracy": 21.346704871060172
         },
         "qwen25_15b_linear_lambda_0p9": {
           "accuracy": 30.157938487115544,
           "brier_score": 0.8788294992856875,
           "ece": 0.2057007947255075,
-          "macro_category_accuracy": 31.75934644869725,
+          "macro_category_accuracy": 31.75934644869726,
           "worst_category_accuracy": 20.630372492836678
         },
         "qwen25_15b_pt": {
           "accuracy": 28.744804655029093,
           "brier_score": 0.8185941611904384,
-          "ece": 0.05901668001275531,
-          "macro_category_accuracy": 30.197797723015736,
+          "ece": 0.059016680012755174,
+          "macro_category_accuracy": 30.197797723015746,
           "worst_category_accuracy": 20.487106017191977
         }
       }

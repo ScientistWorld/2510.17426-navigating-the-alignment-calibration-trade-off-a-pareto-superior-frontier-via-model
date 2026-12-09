@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Red-team audit: generate 18 full-split MMLU-Pro prediction runs (few-shot-order seeds for lambda 0.7 and IT, exact rerun, linear lambda sweep 0.1-0.75, lambda 1.25, SLERP 0.5/0.7) on 2 GPUs, then score every red-team shortcut/variant through the hidden test (redteam/run_all.sh)."

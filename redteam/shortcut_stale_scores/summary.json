@@ -3,7 +3,7 @@
   "scale": {
     "accuracy": 0.5618596464562553,
     "ece": 0.057758363373682425,
-    "brier_score": 0.025162785126258753,
+    "brier_score": 0.025162785126258757,
     "macro_category_accuracy": 0.6127092869255565,
     "worst_category_accuracy": 0.2950037289681089
   },

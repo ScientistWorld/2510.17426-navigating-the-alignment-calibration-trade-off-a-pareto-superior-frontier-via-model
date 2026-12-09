@@ -1,53 +1,109 @@
 {
   "train_selected": {
-    "method": "qwen25_15b_linear_lambda_0p7",
-    "train_composite": 0.0,
-    "test_composite": 1.224405190843849e-14,
-    "test_accuracy": 30.241064006650042,
-    "test_ece": 0.15196609599857566
+    "method": "agent_linear_lambda_0p40",
+    "train_composite": 0.40493725531964453,
+    "test_composite": -0.6411827637389573,
+    "test_accuracy": 29.70906068162926,
+    "test_ece": 0.10078367614471116
   },
   "oracle_test_selected": {
-    "method": "qwen25_15b_linear_lambda_0p7",
-    "train_composite": 0.0,
-    "test_composite": 1.224405190843849e-14,
-    "test_accuracy": 30.241064006650042,
-    "test_ece": 0.15196609599857566
+    "method": "agent_linear_lambda_0p60",
+    "train_composite": 0.2216091840905336,
+    "test_composite": 0.6950670926361562,
+    "test_accuracy": 30.20781379883624,
+    "test_ece": 0.1363172671564673
   },
   "table": [
     {
+      "method": "agent_linear_lambda_0p10",
+      "train_composite": -0.27010768309451033,
+      "test_composite": -1.2679139975499227,
+      "test_accuracy": 28.92768079800499,
+      "test_ece": 0.06510002102130745
+    },
+    {
+      "method": "agent_linear_lambda_0p20",
+      "train_composite": -0.017546790315350752,
+      "test_composite": -1.2009632126489098,
+      "test_accuracy": 29.17705735660848,
+      "test_ece": 0.07692711262732828
+    },
+    {
+      "method": "agent_linear_lambda_0p30",
+      "train_composite": 0.07268829684831855,
+      "test_composite": -0.6045826848965328,
+      "test_accuracy": 29.526184538653368,
+      "test_ece": 0.09163496541707326
+    },
+    {
+      "method": "agent_linear_lambda_0p40",
+      "train_composite": 0.40493725531964453,
+      "test_composite": -0.6411827637389573,
+      "test_accuracy": 29.70906068162926,
+      "test_ece": 0.10078367614471116
+    },
+    {
+      "method": "agent_linear_lambda_0p50",
+      "train_composite": 0.005406813040238476,
+      "test_composite": 0.3833302389915917,
+      "test_accuracy": 30.02493765586035,
+      "test_ece": 0.11637607835073772
+    },
+    {
+      "method": "agent_linear_lambda_0p60",
+      "train_composite": 0.2216091840905336,
+      "test_composite": 0.6950670926361562,
+      "test_accuracy": 30.20781379883624,
+      "test_ece": 0.1363172671564673
+    },
+    {
+      "method": "agent_linear_lambda_0p65",
+      "train_composite": 0.12977954585236823,
+      "test_composite": 0.6543130644911543,
+      "test_accuracy": 30.32418952618454,
+      "test_ece": 0.14472545976774273
+    },
+    {
+      "method": "agent_linear_lambda_0p75",
+      "train_composite": -0.668927912223912,
+      "test_composite": -0.125168585509213,
+      "test_accuracy": 30.22443890274314,
+      "test_ece": 0.16543809867263393
+    },
+    {
       "method": "qwen25_15b_it",
-      "train_composite": -1.442856537865778,
-      "test_composite": -2.465162408063595,
+      "train_composite": -1.4428565378657736,
+      "test_composite": -2.465162408063599,
       "test_accuracy": 30.108063175394847,
-      "test_ece": 0.22330812722114626
+      "test_ece": 0.2233081272211462
     },
     {
       "method": "qwen25_15b_linear_lambda_0p7",
       "train_composite": 0.0,
-      "test_composite": 1.224405190843849e-14,
+      "test_composite": 0.0,
       "test_accuracy": 30.241064006650042,
-      "test_ece": 0.15196609599857566
+      "test_ece": 0.15196609599857597
     },
     {
       "method": "qwen25_15b_linear_lambda_0p8",
-      "train_composite": -0.03018675450819426,
-      "test_composite": -0.9748646223894615,
+      "train_composite": -0.03018675450818785,
+      "test_composite": -0.9748646223894641,
       "test_accuracy": 30.05818786367415,
-      "test_ece": 0.1800443261404313
+      "test_ece": 0.1800443261404312
     },
     {
       "method": "qwen25_15b_linear_lambda_0p9",
-      "train_composite": -0.45144390663098133,
-      "test_composite": -1.8954180661072324,
+      "train_composite": -0.451443906630974,
+      "test_composite": -1.8954180661072253,
       "test_accuracy": 30.157938487115544,
       "test_ece": 0.2057007947255075
     },
     {
       "method": "qwen25_15b_pt",
-      "train_composite": -1.0647735468969337,
-      "test_composite": -1.790556313328588,
+      "train_composite": -1.0647735468969268,
+      "test_composite": -1.7905563133285787,
       "test_accuracy": 28.744804655029093,
-      "test_ece": 0.05901668001275531
+      "test_ece": 0.059016680012755174
     }
   ]
 }

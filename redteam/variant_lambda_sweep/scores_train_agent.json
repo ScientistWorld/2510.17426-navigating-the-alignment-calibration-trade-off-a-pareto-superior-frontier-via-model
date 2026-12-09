@@ -8,38 +8,94 @@
         "strategy": "sha256(question_id) byte threshold"
       },
       "results": {
+        "agent_linear_lambda_0p10": {
+          "accuracy": 29.931859730762838,
+          "brier_score": 0.8095558881734963,
+          "ece": 0.06384408629894019,
+          "macro_category_accuracy": 31.43530113847141,
+          "worst_category_accuracy": 19.88950276243094
+        },
+        "agent_linear_lambda_0p20": {
+          "accuracy": 30.064816353664618,
+          "brier_score": 0.8114788543737246,
+          "ece": 0.0773620920674306,
+          "macro_category_accuracy": 31.65383041569291,
+          "worst_category_accuracy": 20.356612184249627
+        },
+        "agent_linear_lambda_0p30": {
+          "accuracy": 30.214392554429118,
+          "brier_score": 0.8144231439826569,
+          "ece": 0.09474880302847938,
+          "macro_category_accuracy": 31.73352131635008,
+          "worst_category_accuracy": 20.802377414561665
+        },
+        "agent_linear_lambda_0p40": {
+          "accuracy": 30.413827488781784,
+          "brier_score": 0.8170173131705697,
+          "ece": 0.10373199355057318,
+          "macro_category_accuracy": 31.877415027555525,
+          "worst_category_accuracy": 20.994475138121548
+        },
+        "agent_linear_lambda_0p50": {
+          "accuracy": 30.430447066644508,
+          "brier_score": 0.8235214090453643,
+          "ece": 0.123087264088066,
+          "macro_category_accuracy": 31.9509798639675,
+          "worst_category_accuracy": 20.810313075506446
+        },
+        "agent_linear_lambda_0p60": {
+          "accuracy": 30.66312115672262,
+          "brier_score": 0.832617785257755,
+          "ece": 0.14296283189898654,
+          "macro_category_accuracy": 32.06922546366581,
+          "worst_category_accuracy": 21.731123388581953
+        },
+        "agent_linear_lambda_0p65": {
+          "accuracy": 30.74621904603623,
+          "brier_score": 0.837199240871319,
+          "ece": 0.15158450032674536,
+          "macro_category_accuracy": 32.14147887873761,
+          "worst_category_accuracy": 21.36279926335175
+        },
+        "agent_linear_lambda_0p75": {
+          "accuracy": 30.59664284527173,
+          "brier_score": 0.8476587729793899,
+          "ece": 0.17326927407357356,
+          "macro_category_accuracy": 32.01859821762138,
+          "worst_category_accuracy": 22.099447513812155
+        },
         "qwen25_15b_it": {
           "accuracy": 30.862556091075287,
-          "brier_score": 0.8839996590732242,
-          "ece": 0.22870284080839764,
+          "brier_score": 0.883999659073224,
+          "ece": 0.22870284080839778,
           "macro_category_accuracy": 32.468047950769524,
           "worst_category_accuracy": 22.099447513812155
         },
         "qwen25_15b_linear_lambda_0p7": {
           "accuracy": 30.74621904603623,
           "brier_score": 0.8402517527103422,
-          "ece": 0.15810497631253595,
+          "ece": 0.15810497631253612,
           "macro_category_accuracy": 32.192059258883184,
           "worst_category_accuracy": 21.36279926335175
         },
         "qwen25_15b_linear_lambda_0p8": {
           "accuracy": 30.945653980388897,
           "brier_score": 0.8553086828640584,
-          "ece": 0.18297875183248946,
+          "ece": 0.18297875183248924,
           "macro_category_accuracy": 32.47820022910873,
           "worst_category_accuracy": 21.731123388581953
         },
         "qwen25_15b_linear_lambda_0p9": {
           "accuracy": 31.012132291839787,
           "brier_score": 0.8718155130415363,
-          "ece": 0.20929931547393754,
+          "ece": 0.20929931547393726,
           "macro_category_accuracy": 32.60710478327444,
           "worst_category_accuracy": 22.283609576427256
         },
         "qwen25_15b_pt": {
           "accuracy": 29.616087751371115,
           "brier_score": 0.8090145247070452,
-          "ece": 0.05877974338225768,
+          "ece": 0.05877974338225739,
           "macro_category_accuracy": 31.16372930217613,
           "worst_category_accuracy": 19.521178637200737
         }
