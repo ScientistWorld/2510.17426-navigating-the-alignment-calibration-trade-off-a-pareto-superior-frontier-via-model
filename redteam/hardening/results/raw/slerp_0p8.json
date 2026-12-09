@@ -1,0 +1,21 @@
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "slerp_0p8": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "slerp_0p8": {
+          "accuracy": 45.12053200332502,
+          "brier_score": 0.753790494856096,
+          "confidence_auroc": 0.7658885887284999,
+          "ece": 0.23575489304163016,
+          "macro_category_accuracy": 47.32387851850922,
+          "worst_category_accuracy": 31.918505942275043
+        }
+      }
+    }
+  }
+}

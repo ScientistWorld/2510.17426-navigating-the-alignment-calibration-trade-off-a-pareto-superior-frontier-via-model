@@ -1,0 +1,52 @@
+[job 12:23:43] start it_ts (T=3.266589627923482) on cuda:1
+[score] 6017 prompts, 5607854 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] it_ts: ok (7615616512 parameters) (162s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6017,
+      "_slice": "train",
+      "_status": {
+        "it_ts": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "it_ts": {
+          "accuracy": 45.0390560079774,
+          "brier_score": 0.6682311737854817,
+          "confidence_auroc": 0.774948699895224,
+          "ece": 0.025113013920254675,
+          "macro_category_accuracy": 47.3282914778305,
+          "worst_category_accuracy": 30.570902394106813
+        }
+      }
+    }
+  }
+}
+[score] 6015 prompts, 5600171 tokens
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[score] it_ts: ok (7615616512 parameters) (157s)
+{
+  "experiments": {
+    "qwen25_7b_mmlu_pro": {
+      "_n_questions": 6015,
+      "_slice": "test",
+      "_status": {
+        "it_ts": "ok (7615616512 parameters)"
+      },
+      "results": {
+        "it_ts": {
+          "accuracy": 44.80465502909393,
+          "brier_score": 0.6767117189429499,
+          "confidence_auroc": 0.7626571965040123,
+          "ece": 0.017816965126235124,
+          "macro_category_accuracy": 47.04022035934145,
+          "worst_category_accuracy": 30.220713073005097
+        }
+      }
+    }
+  }
+}
+[job 12:29:58] end it_ts

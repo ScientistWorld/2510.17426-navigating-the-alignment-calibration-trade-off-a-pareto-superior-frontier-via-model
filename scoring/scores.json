@@ -6,29 +6,32 @@
       "_status": {
         "qwen25_7b_it": "ok (7615616512 parameters)",
         "qwen25_7b_pt": "ok (7615616512 parameters)",
-        "qwen25_7b_slerp_lambda_0p6": "ok (7615616512 parameters)"
+        "qwen25_7b_slerp_lambda_0p7": "ok (7615616512 parameters)"
       },
       "results": {
         "qwen25_7b_it": {
-          "accuracy": 44.671654197838734,
-          "brier_score": 0.8224365869248274,
-          "ece": 0.3151632532713929,
-          "macro_category_accuracy": 46.93678757731785,
-          "worst_category_accuracy": 29.541595925297116
+          "accuracy": 44.78802992518703,
+          "brier_score": 0.822481029832221,
+          "confidence_auroc": 0.7536146548465402,
+          "ece": 0.31407965533504995,
+          "macro_category_accuracy": 47.027768770790075,
+          "worst_category_accuracy": 30.390492359932086
         },
         "qwen25_7b_pt": {
-          "accuracy": 42.975893599334995,
-          "brier_score": 0.6894963154055154,
-          "ece": 0.06675043376106922,
-          "macro_category_accuracy": 45.450227453352944,
-          "worst_category_accuracy": 26.485568760611205
+          "accuracy": 43.358270989193684,
+          "brier_score": 0.6896045190112223,
+          "confidence_auroc": 0.7810436515582317,
+          "ece": 0.06292811040644064,
+          "macro_category_accuracy": 45.75169881214798,
+          "worst_category_accuracy": 28.01358234295416
         },
-        "qwen25_7b_slerp_lambda_0p6": {
-          "accuracy": 45.18703241895262,
-          "brier_score": 0.7143865819826222,
-          "ece": 0.17439439477190594,
-          "macro_category_accuracy": 47.50576152894358,
-          "worst_category_accuracy": 31.748726655348047
+        "qwen25_7b_slerp_lambda_0p7": {
+          "accuracy": 45.53615960099751,
+          "brier_score": 0.7283059127931342,
+          "confidence_auroc": 0.7654652353447534,
+          "ece": 0.19521252805971429,
+          "macro_category_accuracy": 47.91192659096254,
+          "worst_category_accuracy": 31.918505942275043
         }
       }
     }
