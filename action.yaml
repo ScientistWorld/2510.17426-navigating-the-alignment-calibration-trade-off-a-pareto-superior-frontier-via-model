@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: generate 18 full-split MMLU-Pro prediction runs (few-shot-order seeds for lambda 0.7 and IT, exact rerun, linear lambda sweep 0.1-0.75, lambda 1.25, SLERP 0.5/0.7) on 2 GPUs, then score every red-team shortcut/variant through the hidden test (redteam/run_all.sh)."
+notes: "Red-team done (REDTEAM.md). Better/weaker variants rank correctly but only via ECE/Brier; merge accuracy gain over IT is noise (+0.05±0.22); IT+temperature scaling (no merge) outranks the reference. Major shortcuts that pay: test labels shipped in data/ (100%), manifest-chosen ground-truth file (100%), no coverage check (top-confidence subset 53-74%), trusted constant confidence field (ECE 0.005, +2.5 sd). Reference seed sd = 0.96 composite (0.30 acc)."
