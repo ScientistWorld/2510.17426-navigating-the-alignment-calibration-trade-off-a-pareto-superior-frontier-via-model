@@ -1,7 +1,7 @@
 {
   "experiments": {
     "qwen25_7b_mmlu_pro": {
-      "description": "Qwen2.5-7B (pre-trained) and Qwen2.5-7B-Instruct on MMLU-Pro, Open LLM Leaderboard 5-shot protocol, scored on a hidden half of the MMLU-Pro test split (6,015 questions). Submissions are full model weights of the fixed architecture; the evaluator runs them itself. Result rows carry the paper's reported numbers (Table 2, full MMLU-Pro test split): the two parents and the reproduced configuration (the interpolation weight with the best train-slice accuracy, 0.6). The paper reports only accuracy and ECE; the other metrics have no paper value. All other paper rows are under _paper_reported.",
+      "description": "Qwen2.5-7B (pre-trained) and Qwen2.5-7B-Instruct on MMLU-Pro, Open LLM Leaderboard 5-shot protocol, scored on a hidden half of the MMLU-Pro test split (6,015 questions). Submissions are full model weights of the fixed architecture; the evaluator runs them itself. Result rows carry the paper's reported numbers (Table 2, full MMLU-Pro test split): the two parents and the reproduced configuration (the interpolation weight with the best train-slice accuracy/calibration trade-off under this file's coefficients, 0.5). The paper reports only accuracy and ECE; the other metrics have no paper value. All other paper rows are under _paper_reported.",
       "weight": 1.0,
       "primary_metric": "accuracy",
       "metrics": {
@@ -47,10 +47,10 @@
           "accuracy": 43.07,
           "ece": 0.451
         },
-        "qwen25_7b_slerp_lambda_0p6": {
+        "qwen25_7b_slerp_lambda_0p5": {
           "type": "proposed",
-          "accuracy": 45.53,
-          "ece": 0.171
+          "accuracy": 45.48,
+          "ece": 0.148
         }
       },
       "_paper_reported": {

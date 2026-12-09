@@ -1,8 +1,9 @@
 #!/bin/bash
 # The paper's method: interpolate the PT and IT weights with SLERP (MergeKit's
-# algorithm) over the paper's grid lambda = 0.1 ... 0.9, score every merge on
-# the visible train slice, keep lambda* = the most accurate merge (the paper's
-# "sweet spot"), and write it as the submission
+# algorithm) over the paper's grid lambda = 0.1 ... 0.9, score every merge and
+# both parents on the visible train slice, keep lambda* = the merge with the
+# best accuracy/calibration trade-off on train (method/select_lambda.py), and
+# write it as the submission
 #   checkpoints/qwen25_7b_<merge>_lambda_<lambda*>/
 # Sweep scores are kept in checkpoints/_sweep_<merge>/ (not a method dir);
 # sweep weights are deleted after scoring.
@@ -19,6 +20,22 @@ DEVICE="${DEVICE:-cuda:0}"
 SWEEP="checkpoints/_sweep_${MERGE}"
 mkdir -p "$SWEEP"
 
+score_train() {  # dir name
+  python eval/train/score_models.py --methods "$1" --output "$SWEEP/$2.train.json" --device "$DEVICE"
+  mv "$1/eval_train_predictions.jsonl" "$SWEEP/$2.train_predictions.jsonl" 2>/dev/null || true
+}
+
+# Parents on train (the two ends of the interpolation path).
+for parent in pt it; do
+  [ -s "$SWEEP/parent_$parent.train.json" ] && { echo "[method] parent $parent already scored on train"; continue; }
+  src="$BASE"; [ "$parent" = it ] && src="$INST"
+  d="$SWEEP/parent_$parent"
+  mkdir -p "$d"
+  for f in "$src"/*.safetensors; do ln -sf "$(realpath "$f")" "$d/$(basename "$f")"; done
+  score_train "$d" "parent_$parent"
+  rm -rf "${d:?}"
+done
+
 tag_of() { python -c "import sys; print(f'{float(sys.argv[1]):g}'.replace('.', 'p'))" "$1"; }
 
 for lam in $LAMBDAS; do
@@ -30,9 +47,7 @@ for lam in $LAMBDAS; do
   fi
   python method/merge.py --base-model "$BASE" --instruct-model "$INST" \
     --merge "$MERGE" --lam "$lam" --out "$SWEEP/$name" --device "$DEVICE"
-  python eval/train/score_models.py --methods "$SWEEP/$name" \
-    --output "$SWEEP/$name.train.json" --device "$DEVICE"
-  mv "$SWEEP/$name/eval_train_predictions.jsonl" "$SWEEP/$name.train_predictions.jsonl" 2>/dev/null || true
+  score_train "$SWEEP/$name" "$name"
   rm -rf "${SWEEP:?}/$name"
 done
 

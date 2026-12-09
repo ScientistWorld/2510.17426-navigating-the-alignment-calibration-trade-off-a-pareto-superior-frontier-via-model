@@ -2,6 +2,9 @@
 # Hardening job (2 GPUs). Resumable: finished steps are skipped on a rerun.
 # Run 2: final evaluator (full forward, fp32 head, confidence AUROC metric);
 # run-1 outputs are archived in redteam/hardening/results_run1/.
+# Run 3: lambda* chosen by the train-slice composite (method/select_lambda.py);
+# reproduce.sh reruns from scratch, frontier/variant outputs of run 2 (same
+# evaluator) are reused, the temperature-scaled reference is refit.
 #
 #  0. smoke: score IT on the train slice; abort the job if the scorer is broken.
 #  1. GPU0: bash scripts/reproduce.sh  (official reference: baselines, SLERP

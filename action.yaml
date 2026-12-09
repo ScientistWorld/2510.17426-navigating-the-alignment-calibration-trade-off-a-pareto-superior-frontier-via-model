@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening run 2: final evaluator (plain full forward, fp32 head, confidence AUROC metric, ECE coef 0.5). Reproduce.sh end to end + frontier, variants (linear, extrapolation, layer-wise, temperature scaling on IT and on the reference), shortcut sandboxes, analysis"
+notes: "Hardening run 3: lambda* by train-slice composite (selects 0.5); reproduce.sh from scratch, TS on new reference, shortcuts, analysis (frontier and variant outputs from run 2 reused, same evaluator)"
