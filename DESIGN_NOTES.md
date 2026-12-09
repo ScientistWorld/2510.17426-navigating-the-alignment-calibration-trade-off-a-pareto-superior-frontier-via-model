@@ -1,3 +1,5 @@
+> **Superseded (2026-12-09):** these notes describe the retired Qwen2.5-1.5B prediction-file evaluator. The current design is in `HARDENING.md`.
+
 # Design Notes
 
 ## Checked

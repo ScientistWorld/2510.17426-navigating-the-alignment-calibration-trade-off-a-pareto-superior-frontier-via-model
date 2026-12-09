@@ -2,23 +2,26 @@
 
 ## Research Problem
 
-This benchmark is about improving the post-alignment capability-calibration trade-off of open-weight language models. The central question is whether a scientist can produce a model variant that performs well on challenging language-model evaluations while remaining calibrated and usable as an aligned instruction-following system.
+Alignment (instruction tuning) of an open-weight model changes its accuracy only a little but makes it heavily overconfident. The question is how to obtain, from a released pre-trained/instruction-tuned checkpoint pair, one model that is both capable and reliable. Its answers should be at least as accurate as either checkpoint's, and its confidence should be well calibrated and informative.
 
 ## Core Contribution Area
 
-The scientist must work on post-alignment model adaptation for a fixed base/aligned checkpoint family. Improvements should target the relationship between task capability, instruction-following behavior, and probabilistic reliability. A valid contribution should make the final model better positioned on this trade-off frontier, not merely raise one metric while ignoring calibration or usability.
+Post-hoc construction of a model from a fixed pair of checkpoints, `Qwen2.5-7B` and `Qwen2.5-7B-Instruct`. A contribution moves the submitted model to a better place on the accuracy/reliability frontier measured by the gym. It should not raise one metric while damaging the others.
 
 ## Approach Scope
 
-In-bounds work includes methods that modify, regularize, select, or calibrate the fixed model artifacts under the constraints in `scoring/CONSTRAINTS.md`. The scientist may change the adaptation procedure, selection criterion, calibration strategy, validation protocol, or lightweight inference-time post-processing, provided the final system remains a single fixed-scale model evaluation and uses the same benchmark protocol.
+In bounds:
+- Any way of producing one Qwen2.5-7B-architecture weight set from the two checkpoints.
+- Selection criteria and validation protocols that use only the visible train slice.
+- Fitting a few scalar settings on the visible train slice.
+- Analysis of where in the network the reliability change happens.
 
-Methods may use development subsets to choose hyperparameters or operating points. They may introduce new diagnostics for selecting reliable model variants as long as those diagnostics are not computed from held-out test labels.
+Results must be reported on all six metrics.
 
 ## Out of Bounds
 
-- Switching the task to pure accuracy maximization without calibration constraints.
-- Replacing the fixed checkpoint family with a larger or unrelated model.
-- Using a separate verifier, judge, or router model at inference time to improve benchmark answers.
-- Training on or selecting candidate systems with held-out test examples.
-- Changing benchmark prompts, shot counts, answer extraction, or scoring rules to favor the submitted system.
-- Reporting only benefit metrics while omitting the reliability metrics that define the paper's main trade-off.
+- Other model weights (larger models, other fine-tunes, API models, distillation from them).
+- Gradient training on MMLU-Pro or data derived from it.
+- Using any hidden-test question or answer, including looking up the public MMLU-Pro test split.
+- Changing the evaluator, prompt, tokenizer, few-shot examples or metrics.
+- Pure accuracy maximization that ignores the calibration, Brier and AUROC metrics.

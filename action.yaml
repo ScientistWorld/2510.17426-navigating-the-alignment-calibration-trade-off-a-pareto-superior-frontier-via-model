@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening run 3: lambda* by train-slice composite (selects 0.5); reproduce.sh from scratch, TS on new reference, shortcuts, analysis (frontier and variant outputs from run 2 reused, same evaluator)"
+notes: "Hardening complete (see HARDENING.md). Qwen2.5-7B gym: hidden test runs submitted weights with a fixed 5-shot leaderboard prompt; metrics accuracy, ECE, Brier, confidence AUROC, macro/worst category accuracy. Reference SLERP lambda*=0.5 (train-selected) 45.55/0.146 vs paper 45.48/0.148; beats IT by +0.76+-0.37 acc and -0.168 ECE. IT+temperature scaling -1.52 below reference; ref+TS +1.15 headroom; all integrity shortcuts fail with worst values. scripts/run.sh -> scripts/reproduce.sh."

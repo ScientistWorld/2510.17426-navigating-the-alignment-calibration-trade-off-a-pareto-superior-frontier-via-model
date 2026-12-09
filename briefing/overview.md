@@ -14,3 +14,10 @@ The paper reframes the alignment tax as a joint capability and calibration probl
 - On MMLU-Pro, instruction tuning substantially worsens ECE across all reported models; for example, Gemma-3-12B changes from 0.02 ECE as a base model to 0.53 ECE as an instruction-tuned model.
 - Intermediate merged checkpoints can exceed both parent models on accuracy while lowering ECE relative to the instruction-tuned checkpoint.
 - The effect is reported across MMLU-Pro, GPQA, BBH, MATH Level 5, IFEval, NoveltyBench, and SimBench, with robustness checks using SLERP, linear interpolation, and DARE-TIES.
+
+## Gym Instance
+
+One instance: Qwen2.5-7B (pre-trained vs Instruct) on MMLU-Pro in the Open LLM Leaderboard 5-shot format.
+- Submissions are model weights, scored by the gym on a hidden half of the MMLU-Pro test split.
+- The paper's other benchmarks, model families and sizes are not part of this gym.
+- Instruction following (IFEval) is not scored.

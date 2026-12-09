@@ -1,7 +1,18 @@
 # Experiments
 
-## qwen25_15b_mmlu_pro_linear
+## qwen25_7b_mmlu_pro
 
-This experiment evaluates candidate systems for a fixed Qwen2.5-1.5B MMLU-Pro benchmark instance. It checks whether a submitted system can improve answer accuracy while preserving or improving calibration relative to the fixed baseline systems for the same model family and scale.
+This experiment asks whether one model built from the released Qwen2.5-7B pre-trained/instruction-tuned pair can be more accurate than both while being far less overconfident than the instruction-tuned one. It measures this on knowledge-and-reasoning multiple-choice questions (MMLU-Pro).
 
-The evaluator reads saved multiple-choice predictions, verifies them against the declared dataset, computes accuracy, expected calibration error, Brier score, macro category accuracy, and worst category accuracy, then writes the resulting scores to `scoring/scores.json`. It does not regenerate predictions or call solution code.
+The two released checkpoints mark the ends of the trade-off:
+- the pre-trained model is well calibrated but less accurate;
+- the instruction-tuned model is more accurate but its confidence is inflated.
+
+A submission is compared with both on:
+- answer quality: accuracy overall, per category on average, and in the weakest category;
+- reliability of its stated confidence:
+  - does confidence match accuracy (ECE)?
+  - is the whole option distribution good (Brier score)?
+  - does higher confidence mean a higher chance of being right (AUROC)?
+
+The gym runs the submitted weights itself, with a fixed prompt, on questions the submitter never sees. The scores in `scoring/scores_test.json` are recomputed from the model's own option probabilities.

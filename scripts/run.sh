@@ -1,11 +1,11 @@
 #!/bin/bash
-# Compute-node entry point.
-# This iteration: the hardening job (reference reproduction + variants +
-# shortcut checks through the hidden test). The packaged reproduction alone is
-# `bash scripts/reproduce.sh`.
+# Compute-node entry point: end-to-end reproduction of the reference rows
+# (baselines, SLERP sweep, lambda* chosen on the train slice, train and
+# hidden-test scoring). Needs 1 GPU, about 1 hour.
+# The hardening study (variants + shortcut checks) is redteam/hardening/job.sh.
 
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-bash redteam/hardening/job.sh
+bash scripts/reproduce.sh

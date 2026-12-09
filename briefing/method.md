@@ -26,3 +26,15 @@ Secondary claims:
 - The calibration failure is driven by confidence inflation: instruction-tuned models assign much higher confidence without proportional accuracy gains.
 - Restoring calibration can also improve generative diversity and distributional prediction quality, not only multiple-choice benchmark behavior.
 - Extending the instruction-tuning direction beyond the aligned model with lambda greater than 1 causes broad performance and calibration collapse.
+
+## This Gym's Reproduction
+
+- **Models:** `Qwen2.5-7B` and `Qwen2.5-7B-Instruct` at pinned revisions.
+- **Merge:** SLERP following MergeKit's per-tensor rule, computed in fp32 and stored in bf16.
+  - Tensors whose two versions are almost colinear (|cos| > 0.9995) are linearly interpolated.
+  - For this model pair the two checkpoints are very close in weight space. In the gym, SLERP and linear interpolation score the same within noise at λ = 0.5 and 0.7.
+- **Sweep:** λ = 0.1 … 0.9 in steps of 0.1, every merge scored on the visible train slice.
+- **Selection:** the submitted merge is the one with the best accuracy/calibration trade-off on train under the gym's composite (coefficients from `scoring/reference.json`, `method/select_lambda.py`). This gives λ* = 0.5; selecting by train accuracy alone would give λ = 0.7.
+- **Code:** `scripts/method.sh` and `method/merge.py`.
+
+The paper reports MMLU-Pro on the full test split. The gym scores the hidden half, so differences of a few tenths of a point are sampling noise.

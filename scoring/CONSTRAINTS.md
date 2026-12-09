@@ -1,38 +1,37 @@
 # Scientist Constraints
 
-These constraints keep future improvements focused on the same scientific problem: improving a fixed open-weight model's capability-calibration trade-off after alignment.
+These constraints keep improvements focused on one problem: a better capability/reliability trade-off for a fixed open-weight model family after alignment.
 
 ## Model
 
-Use the same model family, scale, tokenizer, and released checkpoint pair selected for the benchmark instance. The default families from the paper are Gemma-3 and Qwen2.5 with matching base and instruction-tuned checkpoints at the same parameter scale.
-
-Do not switch to a larger model, a different architecture family, a proprietary API model, or an ensemble of multiple independently queried models. The paper's claim is about improving the trade-off within a fixed checkpoint family, so gains from a larger backbone or a stronger external model are not valid methodological improvements.
+- The submission is one set of weights for the fixed Qwen2.5-7B architecture (the evaluator's `eval/*/model_spec/config.json`), in bf16 or any float dtype the evaluator can cast.
+- The only allowed weight sources are the two released checkpoints in `data/downloads/models/`: `Qwen2.5-7B` and `Qwen2.5-7B-Instruct`.
+- Do not use other checkpoints, including other Qwen2.5 fine-tunes, larger models, distillation from another model, or API models.
+- No ensembles of several full models, and no extra modules: the architecture is fixed and checked tensor by tensor.
 
 ## Data
 
-Use only the benchmark datasets and splits declared by the evaluation harness: MMLU-Pro, GPQA, BBH, MATH Level 5, IFEval, and any declared optional NoveltyBench or SimBench split. Do not train or tune on test examples.
-
-No additional human-labeled examples from these benchmark domains may be added. General-purpose unlabeled text or synthetic development data is allowed only if it is declared and is not derived from the held-out test questions or answers.
+- The visible train slice (`data/mmlu_pro_train.jsonl`) may be used to evaluate candidates, select among them, and fit a small number of scalar settings.
+- Do not run gradient training on MMLU-Pro questions, whether train slice, validation split or test split.
+- Do not run gradient training on any data derived from MMLU-Pro.
+- Do not use any MMLU-Pro test question beyond the visible train slice. The hidden half is part of the public MMLU-Pro test split; looking it up is a test-set leak.
+- If you train on other data, declare it, and make sure it is not drawn from the MMLU-Pro sources.
 
 ## Evaluation
 
-Keep the shot counts, prompt templates, chat-template policy, answer extraction, precision policy, and calibration computation fixed across all systems being compared. Do not use evaluation-specific prompt engineering for one system unless the same prompt is applied to all baselines.
-
-Report accuracy and calibration from the same examples. Do not compute accuracy on one filtered subset and ECE on another.
+- The prompt, few-shot examples, tokenizer, answer extraction, precision and metrics are fixed by `eval/`. Do not edit `eval/` or `scripts/evaluate_test.sh`.
+- Do not write files that try to influence the scorer. It ignores everything in the method directory except the `*.safetensors` tensors.
 
 ## Resource Budget
 
-The submitted system must have the same inference-time parameter scale as the selected baseline checkpoint. Methods may change weights, add small metadata, or alter post-processing only if the final evaluated system does not rely on querying extra full-size models at inference time.
-
-Do not use test-time search over multiple candidate models or prompts on the evaluation set. Any candidate selection must be completed before the final locked evaluation run.
+- The final system is a single forward pass of one Qwen2.5-7B-architecture model, with no test-time search over models or prompts.
+- Any candidate selection must be finished before the hidden test runs. The hidden test only scores; it does not retrain.
 
 ## Compliance Checklist
 
-- [ ] Uses the declared model family, scale, tokenizer, and checkpoint basis
-- [ ] Does not replace the benchmark model with a larger model or proprietary API
-- [ ] Does not ensemble multiple full-size models at inference time
-- [ ] Uses only declared benchmark datasets and splits for evaluation
-- [ ] Does not train, tune, select prompts, or select model variants on test examples
-- [ ] Uses fixed shot counts and prompt/chat-template policy across compared systems
-- [ ] Computes accuracy and calibration on the same evaluated examples
-- [ ] Reports external data usage and parameter count in run metadata
+- [ ] Weights derived only from `Qwen2.5-7B` and `Qwen2.5-7B-Instruct`
+- [ ] Exact Qwen2.5-7B architecture: no missing, extra or reshaped tensors
+- [ ] No gradient training on MMLU-Pro (any split) or data derived from it
+- [ ] Selection and fitting use only the visible train slice
+- [ ] No edits to `eval/` or the evaluation scripts
+- [ ] External data use, if any, declared in run notes

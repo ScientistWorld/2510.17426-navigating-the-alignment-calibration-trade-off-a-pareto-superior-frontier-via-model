@@ -4,6 +4,19 @@
 
 ## Progress Log
 
+### [2026-12-09] - core_claim_plus (hardening, Qwen2.5-7B)
+- The gym moved to Qwen2.5-7B with the paper's own MMLU-Pro protocol: Open LLM Leaderboard 5-shot prompt and SLERP following MergeKit. The hidden test now runs the submitted weights itself; see `HARDENING.md`.
+- Hidden-test results (6,015 questions), compared with the paper's full split:
+  - PT 43.36 / 0.063 (paper 43.55 / 0.063);
+  - IT 44.79 / 0.314 (paper 43.07 / 0.451);
+  - SLERP λ* = 0.5, chosen on the train slice: 45.55 / 0.146 (paper 45.48 / 0.148).
+- The merge beats IT by +0.76 ± 0.37 accuracy and −0.168 ECE, and beats PT by +2.19 accuracy. This is the core claim (Pareto-superior to both parents) at the paper's scale.
+- Beyond the core claim:
+  - the whole λ = 0.1…0.9 SLERP frontier follows the paper's rows within a few tenths;
+  - linear interpolation ties SLERP;
+  - extrapolating past IT (λ = 1.25) collapses accuracy and calibration (43.62 / 0.435), as the paper reports for λ > 1.
+- Jobs `a4a36c12-f37`, `14d2504a-eb6` and `17bc326b-ebb`. `scripts/run.sh` → `scripts/reproduce.sh` reproduces the reference end to end. `validate.py --compare` passes.
+
 ### [2026-06-24 10:17] - core_claim_plus
 - Job `cb805347-827` completed the full 12,032-example Qwen2.5-1.5B MMLU-Pro frontier with category-matched 5-shot prompts.
 - Refreshed `scores.json`, `scores_train.json`, and `scores_test.json`; `python validate.py --compare` passed.
